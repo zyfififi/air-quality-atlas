@@ -1,0 +1,16 @@
+{
+  "city_code": "110000",
+  "city_name": "北京",
+  "title": "北京空气重污染橙色预警",
+  "start": "2026-11-11 00:00:00",
+  "end_exclusive": "2026-11-15 00:00:00",
+  "timezone": "Asia/Shanghai",
+  "verified_on": "2026-12-11",
+  "sources": [
+    {"label": "启动通告 · 首都之窗 / 北京市交通委员会", "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261111_4941499.html", "published": "2026-11-11"},
+    {"label": "解除通告 · 北京市应急管理局", "url": "https://yjglj.beijing.gov.cn/art/2026/11/15/art_2472_693588.html", "published": "2026-11-15"},
+    {"label": "北京市应急预案 · 第 4.3.2 节", "url": "https://www.beijing.gov.cn/zhengce/zfwj/202310/t20231025_3286541.html"}
+  ],
+  "measures": "按北京市预案，橙色预警启动二级响应，措施包括重点道路增加清扫、工地分级停限作业、部分车辆限行，以及对清单企业差异化减排。本项目没有逐项执行量或减排量。",
+  "note": "预警根据污染预报启动，解除也随扩散条件变化。三个等长窗口只比较观测差异；没有气象归一化、排放量或未干预对照，不能拆分预警措施与天气的贡献。"
+}

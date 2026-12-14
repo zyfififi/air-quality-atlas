@@ -1,0 +1,33 @@
+.chart-guide-title {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0;
+}
+.chart-guide-title > :is(h2, h3) { margin: 0; }
+.chart-guide-title + .hint, .chart-guide-title + .toolbar { margin-top: 5px; }
+.chart-guide-button {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px;
+  min-height: 32px; padding: 3px 9px; border: 1px solid #c9e2db; border-radius: 999px;
+  color: #215f54; background: #f2f8f6; font-size: 12px; line-height: 1.2;
+}
+.chart-guide-button:is(:hover, [aria-expanded="true"]) { color: #0c5547; background: #dff3ec; border-color: #8bbfb1; }
+.chart-guide-bubble {
+  position: absolute; z-index: 1; inset: auto; width: min(310px, 100%); max-height: 100%;
+  overflow: auto; overscroll-behavior: contain; pointer-events: auto; box-sizing: border-box;
+  padding: 10px 13px 12px; border: 1px solid #a9cdc2; border-radius: 15px;
+  background: #fcfffd; color: #173d3b; box-shadow: 0 8px 26px #103c3f31;
+}
+.chart-guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chart-guide-kicker { color: #206356; font-size: 12px; font-weight: 740; }
+.chart-guide-kicker span { color: #25785f; margin-right: 3px; }
+.chart-guide-bubble h2 { margin: 3px 0 0; font-size: 17px; line-height: 1.3; }
+.chart-guide-bubble p { margin: 6px 0 0; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.chart-guide-actions { display: flex; margin-top: 9px; }
+.chart-guide-bubble button { min-height: 33px; font-size: 12px; color: #1a5a4f; border-color: #c2ded3; background: #edf8f4; }
+.chart-guide-bubble button:is(:hover, [aria-pressed="true"]) { background: #ddf2e9; border-color: #8dbfad; }
+.chart-guide-bubble .chart-guide-close { min-height: 30px; width: 32px; padding: 0; font-size: 18px; line-height: 1; }
+.chart-guide-bubble p.chart-guide-feedback { color: #645130; font-size: 12px; }
+.mascot-launch.is-explaining .pet-name { background: #d5f9e9; border-color: #74bca7; }
+.mascot-launch.is-narrating .pet-name::before { background: #087055; box-shadow: 0 0 0 3px #b7ecdb; }
+@media (max-width: 760px), (pointer: coarse) {
+  .chart-guide-button, .chart-guide-bubble button, .chart-guide-bubble .chart-guide-close { min-height: 44px; }
+  .chart-guide-bubble .chart-guide-close { width: 44px; }
+}

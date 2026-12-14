@@ -1,0 +1,3 @@
+type=command
+command=bash scripts/04_sync.sh aq_core_v2_20261210_e1f0f808c0ad f04
+dependencies=aq_faildemo.03_dws_ads_rebuild

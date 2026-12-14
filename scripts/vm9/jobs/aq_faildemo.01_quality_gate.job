@@ -1,0 +1,2 @@
+type=command
+command=bash scripts/01_quality_gate.sh aq_core_v2_20261210_e1f0f808c0ad f01

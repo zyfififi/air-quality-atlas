@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from 'chart-guide.html' import chart_guide %}
+{% block title %}区域对比 · 全国空气质量多维分析{% endblock %}
+
+{% block content %}
+<header class="page-head"><div><p class="chapter"><span>04</span> REGIONAL COMPARISON</p><h1>区域对比</h1><p class="page-deck">按区域、南北与城市群，比较样本城市的表现。</p></div><span class="scope">31 城样本</span></header>
+<section class="panel mb8" id="balance">
+  <div class="chart-guide-title"><h2>城市等权与小时池化</h2>{{ chart_guide('balanceChart', '城市等权与小时池化') }}</div>
+  <div class="toolbar">
+    <div class="filter-field"><label for="balanceDim">分组</label><select id="balanceDim"><option>区域</option><option>南北</option><option>城市群</option></select></div>
+    <div class="filter-field"><label for="balanceMetric">指标</label><select id="balanceMetric"><option value="aqi">AQI</option><option value="pm25">PM₂.₅</option></select></div>
+  </div>
+  <div id="balanceChart" class="chart sm"></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="权重对比明细"><table class="dt dense" id="balanceTable"><thead><tr><th>分组</th><th>城市数</th><th>有效小时</th><th>小时池化</th><th>城市等权</th></tr></thead><tbody></tbody></table></div>
+  <details class="method"><summary>统计口径</summary><p>城市等权先算各城均值，再对覆盖率至少 80% 的城市取均值；小时池化给同批城市的每个有效小时相同权重。本批两项指标均纳入 31 城。</p></details>
+  {% include 'field-encounter.html' %}
+</section>
+<h2 class="section-title">小时池化结果</h2>
+<div class="cards">
+  <div class="card"><div class="label">AQI 均值最高的区域</div><div class="value" id="cTopZone">—</div><div class="note" id="cTopZoneNote">—</div></div>
+  <div class="card"><div class="label">北 / 南 AQI 均值</div><div class="value" id="cNS">—</div><div class="note">秦岭—淮河分界</div></div>
+  <div class="card"><div class="label">AQI &gt; 100 小时占比最高</div><div class="value" id="cOver">—</div><div class="note" id="cOverNote">—</div></div>
+  <div class="card"><div class="label">AQI 均值最高的城市群</div><div class="value" id="cCluster">—</div><div class="note" id="cClusterNote">—</div></div>
+</div>
+
+<div class="grid split">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>四大区域对比</h2>{{ chart_guide('zoneChart', '四大区域对比') }}</div>
+    <div id="zoneChart" class="chart"></div>
+  </section>
+  <section class="panel">
+    <div class="chart-guide-title"><h2>区域污染物结构</h2>{{ chart_guide('structChart', '区域污染物结构') }}</div>
+    <p class="hint">六项污染物 · 标准化特征</p>
+    <div id="structChart" class="chart"></div>
+  </section>
+</div>
+
+<div class="grid equal mt8">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>南北方对比</h2>{{ chart_guide('nsChart', '南北方对比') }}</div>
+    <div id="nsChart" class="chart sm"></div>
+  </section>
+  <section class="panel">
+    <div class="chart-guide-title"><h2>城市群对比</h2>{{ chart_guide('clusterChart', '城市群对比') }}</div>
+    <div id="clusterChart" class="chart sm"></div>
+  </section>
+</div>
+
+<section class="panel mt8">
+  <h2>省级明细</h2>
+  <p class="hint">入选城市样本 · 非全省均值</p>
+  <div class="table-scroll bounded" tabindex="0" role="region" aria-label="省级明细">
+    <table class="dt dense" id="provTable">
+      <thead><tr><th>省级单位</th><th>区域</th><th>南/北</th><th>城市群</th>
+        <th class="right">城市数</th><th class="right">AQI 均值</th><th class="right">AQI &gt; 100 占比</th><th class="right">PM2.5</th><th class="right">O₃</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <details class="method"><summary>分组说明</summary><p>分组仅覆盖入选城市。南北以秦岭—淮河分界，西藏按西南归入南方；城市群按入选城市所在省归类，珠三角仅含广州。</p></details>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/page-region.js') }}"></script>
+{% endblock %}

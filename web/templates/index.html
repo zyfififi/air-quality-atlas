@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% from 'chart-guide.html' import chart_guide %}
+{% block title %}清气图谱 · 全国空气质量多维分析与污染防控可视化{% endblock %}
+
+{% block content %}
+<section class="atlas-cover" aria-labelledby="projectTitle">
+  {% include 'cover-atmosphere.html' %}
+  <div class="cover-inner">
+    <div class="cover-copy">
+      <p class="cover-kicker"><span></span> AIR QUALITY ATLAS <i></i> 课程设计 · 项目 29</p>
+      <h1 id="projectTitle">全国空气质量<span>多维分析与污染防控可视化</span></h1>
+      <p class="cover-intro">从 31 城小时观测到全国 339 城月报，探索城市污染过程、污染特征与区域差异。</p>
+      <div class="cover-actions">
+        <a class="cover-cta" href="#observations">探索观测数据 <span aria-hidden="true">↓</span></a>
+        <button type="button" class="cover-guide" data-open-assistant data-guide-intro aria-haspopup="dialog" aria-controls="mascotDialog">
+          <img src="{{ url_for('static', filename='img/xiaoqing.svg') }}" width="27" height="27" alt="">听小清介绍
+        </button>
+        <button type="button" class="cover-guide cover-field" data-open-field aria-haspopup="dialog" aria-controls="fieldJournal"><span aria-hidden="true">✧</span> 寻找小清</button>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <dl class="cover-facts">
+        <div><dt>近期城市样本</dt><dd><strong>31</strong><span>城</span></dd></div>
+        <div><dt>固定监测站点</dt><dd><strong>62</strong><span>站</span></dd></div>
+        <div><dt>全国连续月报</dt><dd><strong>70</strong><span>月</span></dd></div>
+      </dl>
+      <a class="cover-down" href="#observations" aria-label="向下浏览观测数据"><span>向下探索</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="atlas-content">
+<section id="observations" class="atlas-section" aria-labelledby="observationsTitle">
+<div class="atlas-section-head">
+  <div><p class="chapter"><span>01</span> OBSERVATIONS</p><h2 id="observationsTitle">空气质量总览</h2><p>各城最新有效观测的空间分布与排名。</p></div>
+  <div class="head-links"><a href="#observation-map">地图 ↓</a><a href="#ranking">观测排名 ↓</a><a href="#national">全国月报 ↓</a></div>
+</div>
+<div class="cards">
+  <div class="card">
+    <div class="label">样本城市</div>
+    <div class="value" id="cCities">—</div>
+  </div>
+  <div class="card">
+    <div class="label">有有效 AQI 的城市</div>
+    <div class="value" id="cValid">—</div>
+  </div>
+  <div class="card">
+    <div class="label">AQI &gt; 100 的城市</div>
+    <div class="value" id="cPolluted">—</div>
+  </div>
+  <div class="card">
+    <div class="label">最高 AQI</div>
+    <div class="value" id="cMax">—</div>
+    <div class="note" id="cMaxNote">—</div>
+  </div>
+</div>
+
+<div class="grid rank-grid">
+  <section class="panel map-panel" id="observation-map" aria-labelledby="observationMapTitle">
+    <div class="map-panel-head">
+      <div>
+        <div class="chart-guide-title"><h2 id="observationMapTitle">31 城样本分布{% if config.PUBLIC_SHOWCASE %} · 城市点位{% endif %}</h2>{{ chart_guide('mapChart', '31 城样本分布') }}</div>
+        <p class="hint map-hint"><span class="map-wheel-hint">滚轮缩放 · </span><span id="mapHint">点击城市查看详情</span></p>
+      </div>
+      <div class="toolbar map-tools">
+        <div class="map-modes" role="group" aria-label="地图模式">
+          <button type="button" id="btnCity" class="primary" aria-pressed="true">城市气泡</button>
+          <button type="button" id="btnProv" aria-pressed="false">{% if config.PUBLIC_SHOWCASE %}按省筛选{% else %}省份着色{% endif %}</button>
+        </div>
+        <select id="provinceSelect" aria-label="筛选省份" hidden><option value="">全部省份</option></select>
+      </div>
+    </div>
+    <div class="map-stage">
+      <div id="mapChart" class="chart map-chart" role="img" aria-label="{% if config.PUBLIC_SHOWCASE %}31 城 AQI 经纬度点位图{% else %}31 城 AQI 分布地图{% endif %}"></div>
+      <div class="map-view-controls" role="group" aria-label="调整地图视图">
+        <button type="button" id="mapZoomIn" aria-label="放大地图" title="放大地图">+</button>
+        <button type="button" id="mapZoomOut" aria-label="缩小地图" title="缩小地图">−</button>
+        <button type="button" id="mapReset" title="恢复初始视图">复位</button>
+      </div>
+    </div>
+    <div class="map-legend" id="cityMapLegend">
+      <span class="map-legend-title">AQI 等级</span>
+      <ul class="map-legend-keys" aria-label="城市气泡颜色">
+        <li data-aqi-level="1">优</li><li data-aqi-level="2">良</li>
+        <li data-aqi-level="3">轻度污染</li><li data-aqi-level="4">中度污染</li>
+        <li data-aqi-level="5">重度污染</li><li data-aqi-level="6">严重污染</li>
+      </ul>
+    </div>
+    <div class="map-legend" id="provinceMapLegend" hidden>
+      <span class="map-legend-title">入选城市 AQI 均值</span>
+      <div class="map-ramp"><span>≤20</span><span class="map-ramp-colors" aria-hidden="true"></span><span>≥100</span></div>
+    </div>
+  </section>
+
+  <section class="panel rank-panel" id="ranking" aria-labelledby="rankTitle">
+    <div class="panel-head">
+      <h2 id="rankTitle">最新观测排名</h2>
+    </div>
+    <p class="small" id="rankStatus" role="status">正在读取城市观测…</p>
+    <div class="toolbar" id="backBar" hidden>
+      <button id="btnBack">← 返回全部城市</button>
+      <a href="#observation-map">返回地图 ↑</a>
+    </div>
+    <div id="rankVisuals" hidden>
+      <div class="rank-breakdown" id="rankBreakdown" aria-label="各 AQI 等级城市数" hidden>
+        <ul class="rank-levels" id="rankLevels"></ul>
+        <div class="rank-track" id="rankTrack" aria-hidden="true"></div>
+      </div>
+      <div class="rank-layout">
+        <div class="rank-figure">
+          <div class="chart-guide-title"><h3 id="rankChartTitle">AQI 前 10 城</h3>{{ chart_guide('rankChart', '最新观测排名') }}</div>
+          <div id="rankChart" class="chart" role="img" aria-labelledby="rankChartTitle"></div>
+        </div>
+        <div class="rank-list">
+          <div class="panel-head">
+            <h3 id="rankTableTitle">城市明细</h3>
+            <button type="button" id="rankToggle" aria-controls="rankScroll" hidden>暂停滚动</button>
+          </div>
+          <div class="table-scroll rank-scroll" id="rankScroll" tabindex="0" role="region" aria-labelledby="rankTableTitle">
+            <table class="dt" id="rankTable">
+              <thead>
+                <tr><th scope="col">城市</th><th scope="col" class="rank-province">省份</th><th scope="col" class="right">AQI</th><th scope="col">等级</th><th scope="col">观测时刻</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<section id="national" class="atlas-section" aria-labelledby="nationalTitle">
+  <div class="atlas-section-head">
+    <div><p class="chapter"><span>02</span> MONTHLY RECORD</p><h2 id="nationalTitle">全国 PM₂.₅ 月度趋势</h2><p>生态环境部全国 339 城发布汇总，按月报注明的标准分段展示。</p></div>
+  </div>
+  <div class="panel monthly-panel">
+    <div class="monthly-topline">
+      <div><span id="monthlySelected" class="monthly-value">—</span><span class="monthly-unit">µg/m³</span><span id="monthlyCaption" class="small monthly-caption" aria-live="polite">月报选中值</span></div>
+      <div class="toolbar"><div class="filter-field"><label for="monthSource">来源月份</label><select id="monthSource"></select></div><a id="monthlyLink" target="_blank" rel="noopener">官方月报 ↗</a>{{ chart_guide('monthlyChart', '全国 PM₂.₅ 月度趋势') }}</div>
+    </div>
+    <div id="monthlyChart" class="chart sm" aria-label="全国 PM2.5 月度趋势"></div>
+    <details class="method"><summary>统计口径</summary><p>70 个月均为全国发布汇总，不是逐国控站明细。按月报注明的标准分线，换版处不连线。</p></details>
+    {% include 'field-encounter.html' %}
+  </div>
+</section>
+
+<section id="explore" class="atlas-section" aria-labelledby="exploreTitle">
+  <div class="atlas-section-head"><div><p class="chapter"><span>03</span> ANALYSIS PATHS</p><h2 id="exploreTitle">深入分析</h2><p>从单座城市到区域比较，沿不同尺度继续探索。</p></div></div>
+  <div class="path-grid">
+    {% for number, label, url, description, stat, stat_label, icon in [
+      ('01', '城市详情', '/city?code=110000', '查看 AQI 与污染物时序、同期气象和同城两站。', 'pathCityStat', '城市小时记录', 'M3 21h18M6 21V8h7v13m0 0V3h5v18M9 12h1m-1 4h1m5-9h1m-1 4h1'),
+      ('02', '污染与防控', '/episodes', '按阈值追踪连续污染过程，查看预警前后对照。', 'pathEventStat', '北京预警案例跨度', 'M2 13h5l3-7 4 12 3-5h5'),
+      ('03', '污染特征聚类', '/clusters', '查看污染特征分型，以及各类型的城市和时段分布。', 'pathClusterStat', '已分型的城市小时', 'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm12 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'),
+      ('04', '区域对比', '/region', '按区域、南北或城市群切换，比较两种统计权重。', 'pathRegionStat', '北方 / 南方 · 等权 AQI', 'M3 21h18M5 17v-5m7 5V4m7 13V8')
+    ] %}
+      <a class="path-card" href="{{ page_href(url) }}">
+        <span class="path-top"><span class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg></span><span class="path-no">{{ number }}</span></span>
+        <h3>{{ label }}</h3><p>{{ description }}</p>
+        <span class="path-stat"><strong id="{{ stat }}">—</strong><span>{{ stat_label }}</span></span>
+        <span class="path-go">进入分析 <span aria-hidden="true">↗</span></span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/page-index.js', v='pages1') }}"></script>
+{% endblock %}

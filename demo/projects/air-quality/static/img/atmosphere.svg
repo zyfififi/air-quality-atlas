@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 580" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#27cba9" stop-opacity=".25"/>
+      <stop offset=".67" stop-color="#1d9f9e" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#1d9f9e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flow" x1="5" y1="425" x2="592" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#307e8e" stop-opacity=".12"/>
+      <stop offset=".26" stop-color="#509ea9" stop-opacity=".75"/>
+      <stop offset=".56" stop-color="#8bf5cb"/>
+      <stop offset=".82" stop-color="#41bca9" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#41bca9" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="station" x1="120" y1="510" x2="536" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4a8791" stop-opacity=".12"/>
+      <stop offset=".66" stop-color="#a3f4d3" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#8cf2cc" stop-opacity=".12"/>
+    </linearGradient>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r=".9" fill="#94d9cf" opacity=".38"/>
+    </pattern>
+    <clipPath id="ring"><circle cx="330" cy="279" r="208"/></clipPath>
+    <path id="ribbon" d="M-34 401C65 466 128 446 209 383c54-42 76-96 135-130 69-40 119-21 161-56 43-36 35-74 153-88"/>
+    <path id="cross" d="M-31 263c119-67 173-35 240 9 64 42 74 102 159 106 86 4 161-85 295-52"/>
+  </defs>
+  <circle cx="334" cy="276" r="286" fill="url(#halo)"/>
+  <g stroke="#81cbc4" stroke-width=".8">
+    <circle cx="330" cy="279" r="229" stroke-opacity=".24" stroke-dasharray="2 8"/>
+    <circle cx="330" cy="279" r="208" stroke-opacity=".36"/>
+    <circle cx="330" cy="279" r="157" stroke-opacity=".21"/>
+    <circle cx="330" cy="279" r="107" stroke-opacity=".18"/>
+    <circle cx="330" cy="279" r="57" stroke-opacity=".15"/>
+    <path d="M330 44v470M94 279h470M176 125l308 308m0-308L176 433" stroke-opacity=".16" stroke-dasharray="3 7"/>
+    <path d="M330 43v17m0 438v17M94 279h17m438 0h17M121 106h18m-9-9v18m391 341h18m-9-9v18m8-332h16m-8-8v16" stroke-opacity=".61"/>
+    <path d="M177 91a242 242 0 0 1 62-37m254 388a230 230 0 0 1-76 51" stroke="#9ae9d4" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <circle cx="330" cy="279" r="207" fill="url(#dots)"/>
+  <g clip-path="url(#ring)" stroke="url(#station)" stroke-width=".9" opacity=".73">
+    <path d="m140 311 57-43 65 28 65-36 61 10 54-66 60-24m-305 88 15-78 59 10 56 60 35-101 80 45m-180 92-7 83 56 32 56-47 21-94 63 66 55-25m-179-51-16 151m140-75 37 54m-126-231-31-52m-119 83-31-44m14 112-42 72"/>
+    <path d="M152 397L453 114m-279 25 311 299" stroke-opacity=".4" stroke-dasharray="4 6"/>
+  </g>
+  <g stroke="url(#crossColor)" opacity=".34" stroke-width=".9">
+    <defs><linearGradient id="crossColor"><stop stop-color="#4699a6" stop-opacity="0"/><stop offset=".55" stop-color="#74c7cd"/><stop offset="1" stop-color="#4699a6" stop-opacity="0"/></linearGradient></defs>
+    <use href="#cross" transform="translate(0 -34)"/><use href="#cross" transform="translate(0 -24)"/><use href="#cross" transform="translate(0 -14)"/><use href="#cross" transform="translate(0 -4)"/><use href="#cross" transform="translate(0 6)"/><use href="#cross" transform="translate(0 16)"/><use href="#cross" transform="translate(0 26)"/>
+  </g>
+  <g stroke="url(#flow)" stroke-width="1.05">
+    <use href="#ribbon" transform="translate(0 -54)" opacity=".25"/><use href="#ribbon" transform="translate(0 -44)" opacity=".36"/><use href="#ribbon" transform="translate(0 -34)" opacity=".46"/>
+    <use href="#ribbon" transform="translate(0 -24)" opacity=".53"/><use href="#ribbon" transform="translate(0 -14)" opacity=".68"/><use href="#ribbon" transform="translate(0 -6)" opacity=".86"/>
+    <use href="#ribbon" stroke-width="2.2"/><use href="#ribbon" transform="translate(0 8)" opacity=".86"/><use href="#ribbon" transform="translate(0 18)" opacity=".7"/><use href="#ribbon" transform="translate(0 28)" opacity=".55"/>
+    <use href="#ribbon" transform="translate(0 38)" opacity=".42"/><use href="#ribbon" transform="translate(0 48)" opacity=".28"/><use href="#ribbon" transform="translate(0 58)" opacity=".17"/>
+  </g>
+  <g fill="#adf5db" stroke="#143f48" stroke-width="1.3">
+    <circle cx="140" cy="311" r="3"/><circle cx="197" cy="268" r="3.8"/><circle cx="212" cy="190" r="3.2"/><circle cx="271" cy="200" r="3.4"/>
+    <circle cx="262" cy="296" r="4.9"/><circle cx="255" cy="379" r="3.1"/><circle cx="311" cy="411" r="3.3"/><circle cx="327" cy="260" r="5.3"/>
+    <circle cx="362" cy="159" r="3"/><circle cx="367" cy="364" r="4"/><circle cx="388" cy="270" r="3.5"/><circle cx="442" cy="204" r="4.8"/>
+    <circle cx="451" cy="336" r="3"/><circle cx="502" cy="180" r="3.2"/><circle cx="506" cy="311" r="3"/>
+  </g>
+  <g stroke="#a4f5d3" stroke-width="1" opacity=".73"><circle cx="262" cy="296" r="10"/><circle cx="327" cy="260" r="12"/><circle cx="442" cy="204" r="10"/></g>
+  <g stroke="#71bcb7" stroke-width="1" opacity=".61"><path d="M442 194v-36l34-30h65M255 389v31l-24 26h-66m223-166v20l39 21h70"/><circle cx="541" cy="128" r="2"/><circle cx="165" cy="446" r="2"/><circle cx="497" cy="321" r="2"/></g>
+  <g fill="#94c5c7" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2"><text x="481" y="116">FIELD</text><text x="150" y="464">SAMPLE</text><text x="458" y="342">ATLAS</text></g>
+</svg>

@@ -1,0 +1,3882 @@
+[
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "observation time; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "observation_time",
+    "unit": ""
+  },
+  {
+    "hive_type": "DATE",
+    "meaning": "observation date; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "observation_date",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "observation hour; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "observation_hour",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "year month; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "year_month",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "calendar year; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "calendar_year",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "quarter number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "quarter_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Meteorological season DJF/MAM/JJA/SON from observation month",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "season",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Monday=1 through Sunday=7",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "weekday_iso",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "city_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "province name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "province_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "latitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "longitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "aqi; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "aqi",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm25; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "pm25",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm10; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "pm10",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "so2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "so2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "no2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "no2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "o3; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "o3",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "co; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "co",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm25_24h; not a project calendar-day mean",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm10_24h; not a project calendar-day mean",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement o3_8h; not a project calendar-day mean",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "temperature 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "relative humidity 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind speed 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind direction 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "wind_direction_10m",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "precipitation; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Published AQI sample interval 1..6; NULL if AQI absent; not recalculated daily AQI",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_sample_level",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Count of non-NULL AQI and six pollutant analysis values; review values retained",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "core_valid_count",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "VM56 measurement missing/review markers retained; issue details are not default Jupyter input",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "quality_flags",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather match status; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "weather_match_status",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source column number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "source_column_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "weather source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "weather_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "weather_source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "rule version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "rule_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_hour",
+    "scope": "recent_city_hour",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "observation time; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "observation_time",
+    "unit": ""
+  },
+  {
+    "hive_type": "DATE",
+    "meaning": "observation date; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "observation_date",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "observation hour; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "observation_hour",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "year month; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "year_month",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "calendar year; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "calendar_year",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "quarter number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "quarter_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Meteorological season DJF/MAM/JJA/SON from observation month",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "season",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Monday=1 through Sunday=7",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "weekday_iso",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "city_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "province name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "province_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "latitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "longitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "station code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "station_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "station name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "station_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "aqi; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "aqi",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm25; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "pm25",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm10; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "pm10",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "so2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "so2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "no2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "no2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "o3; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "o3",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "co; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "co",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm25_24h; not a project calendar-day mean",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm10_24h; not a project calendar-day mean",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement o3_8h; not a project calendar-day mean",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "o3_8h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "temperature 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "temperature_2m",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "relative humidity 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "relative_humidity_2m",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind speed 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "wind_speed_10m",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind direction 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "wind_direction_10m",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "precipitation; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Published AQI sample interval 1..6; NULL if AQI absent; not recalculated daily AQI",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_sample_level",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Count of non-NULL AQI and six pollutant analysis values; review values retained",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "core_valid_count",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "VM56 measurement missing/review markers retained; issue details are not default Jupyter input",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "quality_flags",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather match status; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "weather_match_status",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source column number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "source_column_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "weather source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "weather_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "weather_source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "rule version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "rule_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_station_hour",
+    "scope": "recent_station_hour",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "observation time; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "observation_time",
+    "unit": ""
+  },
+  {
+    "hive_type": "DATE",
+    "meaning": "observation date; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "observation_date",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "observation hour; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "observation_hour",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "year month; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "year_month",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "calendar year; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "calendar_year",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "quarter number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "quarter_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Meteorological season DJF/MAM/JJA/SON from observation month",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "season",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Monday=1 through Sunday=7",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "weekday_iso",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "city_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "province name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "province_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "latitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "longitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "aqi; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm25; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm10; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "so2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "no2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "o3; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "co; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "co",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm25_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm10_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement o3_8h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement so2_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement no2_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement co_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_24h",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement o3_8h_24h; not a project calendar-day mean",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "temperature 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "temperature_2m",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "relative humidity 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "relative_humidity_2m",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind speed 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_speed_10m",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind direction 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_direction_10m",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "precipitation; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Published AQI sample interval 1..6; NULL if AQI absent; not recalculated daily AQI",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_sample_level",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Count of non-NULL AQI and six pollutant analysis values; review values retained",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "core_valid_count",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "VM56 measurement missing/review markers retained; issue details are not default Jupyter input",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "quality_flags",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather match status; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "weather_match_status",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source column number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "source_column_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "weather source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "weather_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "weather_source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "rule version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "rule_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_history_23h_detail",
+    "scope": "history_23h_snapshot",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Calendar date for recent summaries; YYYY-MM for fixed-23h history snapshots",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "sample_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned calendar keys; history uses alternate-day 23h dates, recent uses 24 hours/day",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "planned_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Existing air observation rows; missing measurement cells do not remove a row",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "observed_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned keys minus observed rows; no invented observations",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "missing_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "coverage ratio; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "coverage_ratio",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for aqi",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "aqi peak; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_peak",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 1 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_1_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 2 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_2_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 3 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_3_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 4 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_4_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 5 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_5_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 6 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_level_6_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "polluted samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "polluted_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "heavy pollution samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "heavy_pollution_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "quality flagged samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "quality_flagged_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for so2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "so2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for so2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "so2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for so2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "so2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for so2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "so2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for no2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "no2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for no2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "no2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for no2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "no2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for no2",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "no2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for co",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "co_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for co",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "co_mean",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for co",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "co_min",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for co",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "co_max",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10_24h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3_8h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3_8h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3_8h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3_8h",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for temperature_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for temperature_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m_mean",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for temperature_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m_min",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for temperature_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m_max",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for relative_humidity_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for relative_humidity_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m_mean",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for relative_humidity_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m_min",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for relative_humidity_2m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m_max",
+    "unit": "%"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for wind_speed_10m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for wind_speed_10m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m_mean",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for wind_speed_10m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m_min",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for wind_speed_10m",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m_max",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for precipitation",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for precipitation",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation_mean",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for precipitation",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation_min",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for precipitation",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation_max",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Sum of observed hourly precipitation only, not a complete official daily total",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation_observed_sum",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "wind direction samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_direction_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean sin; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_mean_sin",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean cos; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_mean_cos",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind resultant length; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_resultant_length",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Circular direction of non-calm wind; NULL if resultant length <1e-8",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "wind_direction_mean",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_day_sample",
+    "scope": "recent_city_hour",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "station code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "station_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Calendar date for recent summaries; YYYY-MM for fixed-23h history snapshots",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "sample_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned calendar keys; history uses alternate-day 23h dates, recent uses 24 hours/day",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "planned_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Existing air observation rows; missing measurement cells do not remove a row",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "observed_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned keys minus observed rows; no invented observations",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "missing_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "coverage ratio; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "coverage_ratio",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for aqi",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "aqi peak; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_peak",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 1 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_1_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 2 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_2_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 3 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_3_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 4 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_4_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 5 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_5_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 6 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "aqi_level_6_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "polluted samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "polluted_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "heavy pollution samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "heavy_pollution_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "quality flagged samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "quality_flagged_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for so2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "so2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for so2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "so2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for so2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "so2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for so2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "so2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for no2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "no2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for no2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "no2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for no2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "no2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for no2",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "no2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for co",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "co_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for co",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "co_mean",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for co",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "co_min",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for co",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "co_max",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm25_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10_24h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "pm10_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3_8h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_8h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3_8h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_8h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3_8h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_8h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3_8h",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "o3_8h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for temperature_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "temperature_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for temperature_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "temperature_2m_mean",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for temperature_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "temperature_2m_min",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for temperature_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "temperature_2m_max",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for relative_humidity_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "relative_humidity_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for relative_humidity_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "relative_humidity_2m_mean",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for relative_humidity_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "relative_humidity_2m_min",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for relative_humidity_2m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "relative_humidity_2m_max",
+    "unit": "%"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for wind_speed_10m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_speed_10m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for wind_speed_10m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_speed_10m_mean",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for wind_speed_10m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_speed_10m_min",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for wind_speed_10m",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_speed_10m_max",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for precipitation",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for precipitation",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation_mean",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for precipitation",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation_min",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for precipitation",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation_max",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Sum of observed hourly precipitation only, not a complete official daily total",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "precipitation_observed_sum",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "wind direction samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_direction_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean sin; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_mean_sin",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean cos; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_mean_cos",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind resultant length; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_resultant_length",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Circular direction of non-calm wind; NULL if resultant length <1e-8",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "wind_direction_mean",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_station_day_sample",
+    "scope": "recent_station_hour",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Calendar date for recent summaries; YYYY-MM for fixed-23h history snapshots",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "sample_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned calendar keys; history uses alternate-day 23h dates, recent uses 24 hours/day",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "planned_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Existing air observation rows; missing measurement cells do not remove a row",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "observed_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned keys minus observed rows; no invented observations",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "missing_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "coverage ratio; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "coverage_ratio",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for aqi",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "aqi peak; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_peak",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 1 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_1_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 2 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_2_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 3 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_3_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 4 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_4_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 5 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_5_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "aqi level 6 samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "aqi_level_6_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "polluted samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "polluted_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "heavy pollution samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "heavy_pollution_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "quality flagged samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "quality_flagged_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for so2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for so2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for so2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for so2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for no2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for no2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for no2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for no2",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for co",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for co",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_mean",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for co",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_min",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for co",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_max",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm25_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm25_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm25_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm25_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm25_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for pm10_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for pm10_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for pm10_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for pm10_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "pm10_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3_8h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3_8h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3_8h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3_8h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for so2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for so2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for so2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for so2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "so2_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for no2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for no2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for no2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for no2_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "no2_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for co_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for co_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_24h_mean",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for co_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_24h_min",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for co_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "co_24h_max",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for o3_8h_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_24h_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for o3_8h_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_24h_mean",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for o3_8h_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_24h_min",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for o3_8h_24h",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "o3_8h_24h_max",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for temperature_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "temperature_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for temperature_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "temperature_2m_mean",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for temperature_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "temperature_2m_min",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for temperature_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "temperature_2m_max",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for relative_humidity_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "relative_humidity_2m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for relative_humidity_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "relative_humidity_2m_mean",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for relative_humidity_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "relative_humidity_2m_min",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for relative_humidity_2m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "relative_humidity_2m_max",
+    "unit": "%"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for wind_speed_10m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_speed_10m_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for wind_speed_10m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_speed_10m_mean",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for wind_speed_10m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_speed_10m_min",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for wind_speed_10m",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_speed_10m_max",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Non-NULL contributing measurement count for precipitation",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation_valid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Arithmetic mean of available analysis values; no interpolation for precipitation",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation_mean",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Minimum available analysis value for precipitation",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation_min",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Maximum available analysis value for precipitation",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation_max",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Sum of observed hourly precipitation only, not a complete official daily total",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "precipitation_observed_sum",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "wind direction samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_direction_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean sin; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_mean_sin",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind mean cos; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_mean_cos",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "wind resultant length; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_resultant_length",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "Circular direction of non-calm wind; NULL if resultant length <1e-8",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "wind_direction_mean",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_city_month_23h_sample",
+    "scope": "history_23h_snapshot",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "station code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "station_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "year month; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "year_month",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Published AQI sample interval 1..6; NULL if AQI absent; not recalculated daily AQI",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "aqi_sample_level",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "sample count; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "sample_count",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "valid denominator; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "valid_denominator",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "sample_count / valid_denominator within same scope/entity/month/standard period",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "sample_share",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_aqi_sample_distribution",
+    "scope": "mixed_separate",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "station code; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "station_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "100 for polluted observed-hour runs; 200 for heavy polluted observed-hour runs",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "aqi_threshold",
+    "unit": ""
+  },
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "episode start; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "episode_start",
+    "unit": ""
+  },
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "episode end; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "episode_end",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "observed hours; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "observed_hours",
+    "unit": ""
+  },
+  {
+    "hive_type": "DOUBLE",
+    "meaning": "aqi peak; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "aqi_peak",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "1 if preceding observed hour/AQI is unavailable or a time gap exists; not proof of episode onset",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "left_censored",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "1 if following observed hour/AQI is unavailable or a time gap exists; not proof of episode end",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "right_censored",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "start source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "start_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "end source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "end_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "dws_pollution_episode",
+    "scope": "mixed_separate",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "TIMESTAMP",
+    "meaning": "observation time; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "observation_time",
+    "unit": ""
+  },
+  {
+    "hive_type": "DATE",
+    "meaning": "observation date; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "observation_date",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "observation hour; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "observation_hour",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "year month; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "year_month",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "calendar year; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "calendar_year",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "quarter number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "quarter_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Meteorological season DJF/MAM/JJA/SON from observation month",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "season",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Monday=1 through Sunday=7",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "weekday_iso",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city code; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "city_code",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "city name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "city_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "province name; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "province_name",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "latitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "City approximate ERA5 request coordinate; station table uses station dictionary coordinate",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "longitude",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "aqi; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "aqi",
+    "unit": ""
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm25; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "pm25",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "pm10; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "pm10",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "so2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "so2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "no2; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "no2",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "o3; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "o3",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "co; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "co",
+    "unit": "mg/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm25_24h; not a project calendar-day mean",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "pm25_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement pm10_24h; not a project calendar-day mean",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "pm10_24h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "Unchanged source rolling-window measurement o3_8h; not a project calendar-day mean",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "o3_8h",
+    "unit": "ug/m3"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "temperature 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "temperature_2m",
+    "unit": "degC"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "relative humidity 2m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "relative_humidity_2m",
+    "unit": "%"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind speed 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "wind_speed_10m",
+    "unit": "m/s"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "wind direction 10m; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "wind_direction_10m",
+    "unit": "degree"
+  },
+  {
+    "hive_type": "DECIMAL(20,8)",
+    "meaning": "precipitation; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "precipitation",
+    "unit": "mm"
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Published AQI sample interval 1..6; NULL if AQI absent; not recalculated daily AQI",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "aqi_sample_level",
+    "unit": ""
+  },
+  {
+    "hive_type": "INT",
+    "meaning": "Count of non-NULL AQI and six pollutant analysis values; review values retained",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "core_valid_count",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "VM56 measurement missing/review markers retained; issue details are not default Jupyter input",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "quality_flags",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Date-based standard period metadata; no proof that source AQI was recomputed",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "standard_period",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather match status; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "weather_match_status",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source column number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "source_column_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "weather source record number; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "weather_source_record_number",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "weather source file id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "weather_source_file_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "rule version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "rule_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_city_latest",
+    "scope": "recent_city_hour",
+    "field_name": "run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "source table; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "source_table",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "recent_city_hour / recent_station_hour / history_23h_snapshot; do not combine scopes",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "statistical_scope",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned calendar keys; history uses alternate-day 23h dates, recent uses 24 hours/day",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "planned_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Existing air observation rows; missing measurement cells do not remove a row",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "observed_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "Planned keys minus observed rows; no invented observations",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "missing_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "duplicate keys; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "duplicate_keys",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "core missing cells; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "core_missing_cells",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "review samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "review_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "invalid samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "invalid_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "BIGINT",
+    "meaning": "quality flagged samples; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "quality_flagged_samples",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "Immutable accepted VM56 run; this table partition run_id identifies VM7",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "source_run_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "analysis version; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "analysis_version",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "batch id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "batch_id",
+    "unit": ""
+  },
+  {
+    "hive_type": "STRING",
+    "meaning": "run id; see VM7 implementation contract and source field dictionary",
+    "table_name": "ads_quality_summary",
+    "scope": "mixed_separate",
+    "field_name": "run_id",
+    "unit": ""
+  }
+]

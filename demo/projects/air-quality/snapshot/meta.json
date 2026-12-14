@@ -1,0 +1,1 @@
+{"source":"file","batch_id":"vm7_20261210T165823Z_f59a1b","cities":31,"stations":62,"recent":{"end":"2026-12-04 23:00:00","rows":47895,"start":"2026-10-01 00:00:00"},"history":{"end":"2026-12-03 23:00:00","rows":33232,"start":"2021-01-01 23:00:00"},"model":{"ari_mean":0.9769,"model_version":"aq_kmeans_v1","n_clusters":4,"n_model_rows":47766,"silhouette":0.2187}}

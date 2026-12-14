@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from 'chart-guide.html' import chart_guide %}
+{% block title %}城市详情 · 全国空气质量多维分析{% endblock %}
+
+{% block content %}
+<header class="page-head"><div><p class="chapter"><span>01</span> CITY PROFILE</p><h1>城市详情</h1><p class="page-deck">{% if config.PUBLIC_SHOWCASE %}批次统计与末 3 天观测样例。{% else %}小时观测、同期气象与同城站点对照。{% endif %}</p></div></header>
+<section class="panel mb8">
+  <div class="toolbar city-tools">
+    <div class="filter-field city-field"><label for="citySelect">城市</label><select id="citySelect" disabled></select></div>
+    <span class="small" id="cityMeta" role="status">读取城市列表…</span>
+    <button id="btnCityRetry" type="button" hidden>重试</button>
+    <button id="btnExport" type="button" class="primary" disabled title="不受图表缩放影响">{% if config.PUBLIC_SHOWCASE %}导出展示样例 CSV{% else %}导出城市 CSV{% endif %}</button>
+  </div>
+</section>
+
+<div id="cityContent" aria-busy="true">
+<div class="cards">
+  <div class="card"><div class="label">AQI 有效小时</div><div class="value" id="cRows">—</div></div>
+  <div class="card"><div class="label">AQI 均值</div><div class="value" id="cAvg">—</div></div>
+  <div class="card"><div class="label">AQI 最高</div><div class="value" id="cMax">—</div></div>
+  <div class="card"><div class="label">AQI &gt; 100 小时</div><div class="value" id="cBad">—</div></div>
+</div>
+
+<section class="panel mb8">
+  <div class="chart-guide-title"><h2>污染物与 AQI 时序</h2>{{ chart_guide('seriesChart', '污染物与 AQI 时序') }}</div>
+  <div class="toolbar" id="metricButtons"></div>
+  <div id="seriesChart" class="chart"></div>
+</section>
+
+<section class="panel mb8" aria-labelledby="weatherTitle">
+  <div class="chart-guide-title"><h2 id="weatherTitle">同期气象</h2>{{ chart_guide('weatherChart', '同期气象') }}</div>
+  <div id="weatherChart" class="chart weather-chart" role="img" aria-label="同期气温、湿度和风速曲线，底部可拖动选择时间范围"></div>
+</section>
+
+<div class="grid equal">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>AQI 等级构成</h2>{{ chart_guide('levelChart', 'AQI 等级构成') }}</div>
+    <div id="levelChart" class="chart sm"></div>
+  </section>
+  <section class="panel station-panel" id="stations" aria-labelledby="stationTitle">
+    <div class="panel-head">
+      <h2 id="stationTitle">{% if config.PUBLIC_SHOWCASE %}固定站点 · 批次统计{% else %}固定站点 · 小时观测{% endif %}</h2>
+      <button id="btnCompareStations" class="primary" type="button" aria-controls="stationExplore" disabled>对比两站</button>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="同城两站明细"><table class="dt" id="stationTable">
+      <thead><tr><th scope="col">站点编码</th><th scope="col">站点名称</th><th scope="col" class="right">小时样本</th><th scope="col" class="right">AQI 均值</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    {% include 'field-encounter.html' %}
+  </section>
+</div>
+
+<section class="panel mt8 station-explore" id="stationExplore" aria-labelledby="stationViewTitle" hidden>
+  <div class="chart-guide-title"><h2 id="stationViewTitle" tabindex="-1">站点曲线</h2>{{ chart_guide('stationChart', '站点曲线') }}</div>
+  <p id="stationStatus" class="hint" role="status"></p>
+  <button id="stationRetry" type="button" hidden>重试</button>
+  <div id="stationControls" class="station-controls" hidden>
+    <div class="filter-field"><label for="stationScope">站点</label><select id="stationScope"></select></div>
+    <div class="filter-field"><label for="stationMetric">指标</label><select id="stationMetric"></select></div>
+    <div class="filter-field"><label for="stationFrom">从</label><input id="stationFrom" type="date"></div>
+    <div class="filter-field"><label for="stationTo">至</label><input id="stationTo" type="date"></div>
+    <div class="station-actions">
+      <button id="stationRecent" type="button"{% if config.PUBLIC_SHOWCASE %} hidden{% endif %}>末 7 天</button>
+      <button id="stationReset" type="button">全部日期</button>
+      <button id="stationExport" type="button">导出所选范围</button>
+    </div>
+  </div>
+  <div id="stationDisplay" hidden>
+    <div id="stationStats" class="station-stats" aria-label="站点有效样本与统计"></div>
+    <div id="stationChart" class="chart station-chart" role="img" aria-label="站点小时曲线"></div>
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/station-explorer.js', v='field2') }}"></script>
+<script defer src="{{ url_for('static', filename='js/page-city.js', v='pages1') }}"></script>
+{% endblock %}

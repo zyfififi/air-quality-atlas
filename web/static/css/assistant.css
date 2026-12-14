@@ -1,0 +1,96 @@
+/* The pet moves within its safe area; only the pet itself takes pointer input. */
+.mascot-space {
+  position: fixed; z-index: 31; pointer-events: none;
+  inset: calc(var(--bar) + 8px) max(16px, env(safe-area-inset-right))
+         calc(var(--dock) + max(12px, env(safe-area-inset-bottom))) max(16px, env(safe-area-inset-left));
+}
+.mascot-launch {
+  position: absolute; right: 0; bottom: 0; width: 100px; min-height: 0; padding: 3px 3px 1px;
+  display: grid; justify-items: center; gap: 2px;
+  background: transparent; border: 0; border-radius: 22px; color: #143f3a;
+  pointer-events: auto; touch-action: none; user-select: none; cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot-launch.is-dragging { cursor: grabbing; }
+.pet-stage { position: relative; display: block; width: 100%; pointer-events: none; }
+.pet-art { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 5px #092f3950); animation: pet-float 3.8s ease-in-out infinite; }
+.pet-shadow { position: absolute; left: 21%; right: 21%; bottom: 2%; height: 13%; border-radius: 50%; background: radial-gradient(ellipse, #1649416b 4%, #437e6d30 48%, transparent 72%); animation: pet-shadow 3.8s ease-in-out infinite; }
+.pet-name {
+  display: flex; align-items: center; gap: 4px; border-radius: 7px; padding: 2px 8px;
+  color: #153d37; background: #f4fff9; border: 1px solid #9ed5c5; box-shadow: 0 2px 6px #09302b22;
+  font-size: 11px; line-height: 1.3; font-weight: 750; letter-spacing: .04em; pointer-events: none;
+}
+.pet-name::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #369b7c; }
+.mascot-launch:is(:hover, :focus-visible) .pet-name { color: #092f2a; background: #d5f9e9; border-color: #74bca7; }
+.mascot-launch.is-dragging :is(.pet-art, .pet-shadow) { animation-play-state: paused; }
+@keyframes pet-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes pet-shadow { 0%, 100% { opacity: .84; transform: scaleX(1); } 50% { opacity: .55; transform: scaleX(.86); } }
+
+/* Native dialog supplies focus trapping and Escape support. */
+body.assistant-open { overflow: hidden; }
+.mascot-dialog {
+  position: fixed; inset: auto max(19px, env(safe-area-inset-right)) 20px auto; margin: 0;
+  width: min(454px, calc(100vw - 30px)); height: min(620px, calc(100vh - 40px)); height: min(620px, calc(100dvh - 40px));
+  max-height: none; max-width: none; padding: 0; border: 1px solid #95c5be; border-radius: 21px;
+  overflow: hidden; background: #f6faf9; color: var(--ink); box-shadow: 0 17px 70px #081f36a6;
+}
+.mascot-dialog::backdrop { background: #09293055; }
+.mascot-dialog[open] { animation: guide-enter .23s cubic-bezier(.19,.8,.33,1) both; }
+@keyframes guide-enter { from { opacity: 0; transform: translateY(12px) scale(.987); } to { opacity: 1; transform: none; } }
+.mascot-layout { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.mascot-head { display: flex; align-items: center; gap: 9px; padding: 11px 14px 11px 12px; min-width: 0; color: #f3fffb; background: linear-gradient(117deg, #102c37, #1d5554); }
+.mascot-head img { flex: none; }
+.mascot-head h2 { margin: 0; font-size: 19px; line-height: 1.15; }
+.mascot-head p { margin: 4px 0 0; color: #c9e7e3; font-size: 11px; }
+.mascot-close { margin-left: auto; display: grid; width: 42px; height: 42px; place-items: center; flex: none; padding: 0; color: #e2f9f3; border-color: #a1ccc86b; background: #ffffff0c; }
+.mascot-close:hover { background: #ffffff28; color: #fff; border-color: #a1ccc8; }
+.is-speaking #mascotAvatar { animation: guide-speaking 1s ease-in-out infinite; }
+@keyframes guide-speaking { 50% { transform: translateY(-3px); } }
+.mascot-log { position: relative; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px; scrollbar-width: thin; scrollbar-color: #b4cdca transparent; }
+.mascot-msg { width: fit-content; max-width: 96%; margin: 0 0 11px; padding: 10px 11px; border-radius: 12px; background: #fff; border: 1px solid #dce9e6; box-shadow: 0 2px 4px #12363a06; }
+.mascot-msg.is-user { margin-left: auto; max-width: 90%; border-bottom-right-radius: 4px; background: #ddf1e9; border-color: #c8e4db; }
+.mascot-msg.is-guide { border-bottom-left-radius: 4px; }
+.mascot-msg-label { display: block; font-size: 11px; font-weight: 750; color: #396861; }
+.mascot-msg p { margin: 4px 0 0; line-height: 1.65; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mascot-msg p.mascot-note { margin: 7px 0 0; border-left: 2px solid #8fbdb3; padding-left: 7px; color: #31545a; }
+.mascot-note strong { display: block; font-size: 11px; }
+.mascot-msg p.mascot-result-status { font-size: 11px; color: var(--muted); }
+.mascot-links { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 6px; }
+.mascot-links button, .mascot-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 3px 6px; color: #12685b; font-size: 12px; border-radius: 6px; }
+.mascot-links a { text-underline-offset: .19em; }
+.mascot-links button[aria-pressed="true"] { background: #dcf2e9; border-color: #9ccec0; }
+.mascot-pending { width: fit-content; margin: 0; padding: 7px 10px; border-radius: 7px; color: #3a5c5b; background: #e6f0ed; font-size: 12px; }
+.mascot-controls { background: #fff; border-top: 1px solid #d8e8e4; padding: 10px 12px 11px; }
+.mascot-extras { display: flex; justify-content: space-between; gap: 6px; margin: 0 0 6px; }
+.mascot-extras button { min-height: 34px; color: #215f54; background: #f2f7f5; font-size: 12px; }
+.mascot-voice-settings { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, .6fr) auto; align-items: center; gap: 5px; padding-bottom: 7px; color: #315b55; font-size: 11px; }
+.mascot-voice-settings select { width: 100%; min-width: 0; }
+.mascot-voice-settings button, .mascot-voice-settings select { min-height: 36px; }
+.mascot-suggestions { display: flex; align-items: center; gap: 6px; overflow: auto; scrollbar-width: thin; padding: 3px 2px 9px; }
+.mascot-suggestions button { background: #edf7f3; color: #215f54; border-color: #c9e4dc; min-height: 34px; padding: 3px 8px; border-radius: 999px; font-size: 11px; flex: none; }
+.mascot-suggestions button:hover { background: #d9efe8; }
+.mascot-form { display: flex; align-items: end; gap: 7px; }
+.mascot-form textarea { display: block; flex: 1 1 0; width: 0; min-width: 0; min-height: 45px; max-height: 94px; padding: 10px; font: inherit; font-size: 16px; border: 1px solid #b9d3cc; border-radius: 9px; color: var(--ink); background: #f6fbfa; resize: vertical; }
+.mascot-form button { min-height: 45px; min-width: 68px; white-space: nowrap; }
+.mascot-mode { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; justify-content: space-between; color: #4e6b69; font-size: 11px; margin-top: 6px; }
+.mascot-mode label { display: inline-flex; align-items: center; gap: 3px; color: #155954; font-weight: 650; cursor: pointer; }
+.mascot-mode input { accent-color: var(--accent); }
+.mascot-privacy, .mascot-feedback { margin: 4px 0 0; font-size: 11px; color: #6c5330; }
+@media (max-width: 760px) {
+  .mascot-space { inset-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); bottom: calc(var(--dock) + 8px); }
+  .mascot-launch { width: 74px; gap: 0; padding: 2px; }
+  .pet-name { font-size: 10px; padding: 1px 6px; }
+  .mascot-dialog { inset: auto 0 0; width: 100%; height: min(630px, 89vh); height: min(630px, 89dvh); border-radius: 19px 19px 0 0; border-bottom: none; }
+  .mascot-suggestions { flex-wrap: wrap; overflow: visible; }
+  .mascot-links button, .mascot-links a, .mascot-suggestions button { min-height: 40px; }
+  .mascot-controls { padding-bottom: max(11px, env(safe-area-inset-bottom)); }
+  .mascot-extras button { min-height: 40px; }
+  .mascot-voice-settings { grid-template-columns: auto minmax(0, 1fr) auto; }
+  #mascotVoice { grid-column: 2 / -1; }
+}
+@media (max-height: 540px) {
+  .mascot-suggestions { flex-wrap: nowrap; overflow: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-art, .pet-shadow, .mascot-dialog[open], .is-speaking #mascotAvatar { animation: none; }
+}

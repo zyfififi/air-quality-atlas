@@ -1,0 +1,3 @@
+type=command
+command=bash scripts/03_dws_ads_rebuild.sh aq_core_v2_20261210_e1f0f808c0ad 03
+dependencies=aq_pipeline.02_dwd_check

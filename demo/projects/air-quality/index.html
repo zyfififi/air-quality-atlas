@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2029">
+  <meta name="description" content="全国空气质量多维分析与污染防控可视化：城市观测、全国月报、污染过程、特征聚类与区域对比。">
+  <title>清气图谱 · 全国空气质量多维分析与污染防控可视化</title>
+  <link rel="icon" type="image/svg+xml" href="/projects/air-quality/static/img/brand.svg">
+  <link rel="stylesheet" href="/projects/air-quality/static/css/app.css?v=atlas4">
+  <link rel="stylesheet" href="/projects/air-quality/static/css/atlas.css?v=atlas5">
+  <link rel="stylesheet" href="/projects/air-quality/static/css/assistant.css?v=pet1">
+  <link rel="stylesheet" href="/projects/air-quality/static/css/field.css?v=pet1">
+  <link rel="stylesheet" href="/projects/air-quality/static/css/chart-guide.css?v=guide1">
+  <script defer src="/projects/air-quality/static/js/echarts.min.js"></script>
+</head>
+<body data-page="index" data-atlas-root="/projects/air-quality/">
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="/projects/air-quality/" aria-label="清气图谱首页">
+    <img class="logo" width="40" height="40" src="/projects/air-quality/static/img/brand.svg" alt="">
+    <span class="brand-name">清气图谱<small>AIR QUALITY ATLAS</small></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+
+      <a href="/projects/air-quality/" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
+        <span>总览</span>
+      </a>
+
+      <a href="/projects/air-quality/city/?code=110000">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M6 21V8h7v13 M13 21V3h5v18 M9 12h1 M9 16h1 M15.5 7h.5 M15.5 11h.5"/></svg>
+        <span>城市</span>
+      </a>
+
+      <a href="/projects/air-quality/episodes/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h5l3-7 4 12 3-5h5"/></svg>
+        <span>防控</span>
+      </a>
+
+      <a href="/projects/air-quality/clusters/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M18 8a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M8 15a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/></svg>
+        <span>聚类</span>
+      </a>
+
+      <a href="/projects/air-quality/region/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 17v-5 M12 17V4 M19 17V8"/></svg>
+        <span>区域</span>
+      </a>
+
+  </nav>
+  <div class="status" id="statusBox">
+    <span class="dot"></span><span id="statusText">连接中…</span>
+  </div>
+</header>
+
+<main class="page page-index" id="main-content" tabindex="-1">
+
+<section class="atlas-cover" aria-labelledby="projectTitle">
+  <svg class="cover-art" aria-hidden="true" focusable="false" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <pattern id="orbit-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0h48" stroke="#b0e6df" stroke-opacity=".10"/>
+      <circle cx="0" cy="0" r="1.5" fill="#92dcca" fill-opacity=".38"/>
+    </pattern>
+    <linearGradient id="orbit-cool" x1="40" y1="580" x2="1380" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4ca8c1" stop-opacity=".10"/><stop offset=".28" stop-color="#54cccf"/><stop offset=".69" stop-color="#a8f2d4"/><stop offset="1" stop-color="#64ceda" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="orbit-warm" x1="120" y1="180" x2="1360" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b9aaa" stop-opacity=".20"/><stop offset=".44" stop-color="#74bdb7"/><stop offset=".79" stop-color="#e3c78c"/><stop offset="1" stop-color="#ddba6d" stop-opacity=".10"/>
+    </linearGradient>
+    <radialGradient id="orbit-light">
+      <stop stop-color="#35c6bf" stop-opacity=".32"/><stop offset="1" stop-color="#35c6bf" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="orbit-edge">
+      <rect width="1440" height="780" fill="white"/>
+      <ellipse cx="720" cy="357" rx="408" ry="145" fill="black" opacity=".58"/>
+    </mask>
+    <path id="orbit-north" pathLength="1000" d="M-95 461C131 388 218 172 481 125c207-36 450 32 589 117 140 86 247 102 476 19"/>
+    <path id="orbit-south" pathLength="1000" d="M-87 376c245 8 340 180 547 228 222 52 484 10 660-69 151-68 286-99 424-52"/>
+  </defs>
+  <path d="M0 0h1440v780H0z" fill="url(#orbit-grid)"/>
+  <ellipse cx="260" cy="282" rx="420" ry="287" fill="url(#orbit-light)"/>
+  <ellipse cx="1190" cy="533" rx="370" ry="247" fill="url(#orbit-light)"/>
+  <g stroke="#8fe1d6" stroke-opacity=".19" mask="url(#orbit-edge)">
+    <ellipse cx="720" cy="365" rx="592" ry="241" transform="rotate(-11 720 365)"/>
+    <ellipse cx="720" cy="365" rx="647" ry="288" transform="rotate(12 720 365)" stroke-dasharray="3 8"/>
+    <ellipse cx="720" cy="365" rx="538" ry="214" transform="rotate(-11 720 365)" stroke-dasharray="1 7"/>
+    <path d="M132 142v32m-16-16h32m1160 381v32m-16-16h32M1095 110v22m-11-11h22M292 575v22m-11-11h22"/>
+  </g>
+  <g stroke-linecap="round">
+    <use href="#orbit-north" stroke="url(#orbit-cool)" opacity=".64"/>
+    <use href="#orbit-north" stroke="url(#orbit-cool)" transform="translate(0 -18)" opacity=".31"/>
+    <use href="#orbit-north" stroke="url(#orbit-cool)" transform="translate(0 20)" opacity=".27"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" opacity=".64"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" transform="translate(0 -19)" opacity=".31"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" transform="translate(0 19)" opacity=".27"/>
+    <use class="cover-stream" href="#orbit-north" stroke="url(#orbit-cool)" stroke-width="2.4" stroke-dasharray="75 925"/>
+    <use class="cover-stream cover-stream-warm" href="#orbit-south" stroke="url(#orbit-warm)" stroke-width="2.4" stroke-dasharray="85 915"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-1.2s" transform="translate(428 137)">
+    <circle class="cover-beacon-ring" r="19" stroke="#a8f2d4"/><circle r="9" stroke="#a8f2d4" stroke-opacity=".55"/><circle r="3.5" fill="#a8f2d4"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-3.4s" transform="translate(956 186)">
+    <circle class="cover-beacon-ring" r="17" stroke="#92dce5"/><circle r="8" stroke="#92dce5" stroke-opacity=".55"/><circle r="3" fill="#92dce5"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-2.4s" transform="translate(1118 536)">
+    <circle class="cover-beacon-ring" r="21" stroke="#f0cc91"/><circle r="10" stroke="#f0cc91" stroke-opacity=".55"/><circle r="4" fill="#f0cc91"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-.4s" transform="translate(535 616)">
+    <circle class="cover-beacon-ring" r="15" stroke="#a8f2d4"/><circle r="7" stroke="#a8f2d4" stroke-opacity=".55"/><circle r="3" fill="#a8f2d4"/>
+  </g>
+</svg>
+  <div class="cover-inner">
+    <div class="cover-copy">
+      <p class="cover-kicker"><span></span> AIR QUALITY ATLAS <i></i> 课程设计 · 项目 29</p>
+      <h1 id="projectTitle">全国空气质量<span>多维分析与污染防控可视化</span></h1>
+      <p class="cover-intro">从 31 城小时观测到全国 339 城月报，探索城市污染过程、污染特征与区域差异。</p>
+      <div class="cover-actions">
+        <a class="cover-cta" href="#observations">探索观测数据 <span aria-hidden="true">↓</span></a>
+        <button type="button" class="cover-guide" data-open-assistant data-guide-intro aria-haspopup="dialog" aria-controls="mascotDialog">
+          <img src="/projects/air-quality/static/img/xiaoqing.svg" width="27" height="27" alt="">听小清介绍
+        </button>
+        <button type="button" class="cover-guide cover-field" data-open-field aria-haspopup="dialog" aria-controls="fieldJournal"><span aria-hidden="true">✧</span> 寻找小清</button>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <dl class="cover-facts">
+        <div><dt>近期城市样本</dt><dd><strong>31</strong><span>城</span></dd></div>
+        <div><dt>固定监测站点</dt><dd><strong>62</strong><span>站</span></dd></div>
+        <div><dt>全国连续月报</dt><dd><strong>70</strong><span>月</span></dd></div>
+      </dl>
+      <a class="cover-down" href="#observations" aria-label="向下浏览观测数据"><span>向下探索</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="atlas-content">
+<section id="observations" class="atlas-section" aria-labelledby="observationsTitle">
+<div class="atlas-section-head">
+  <div><p class="chapter"><span>01</span> OBSERVATIONS</p><h2 id="observationsTitle">空气质量总览</h2><p>各城最新有效观测的空间分布与排名。</p></div>
+  <div class="head-links"><a href="#observation-map">地图 ↓</a><a href="#ranking">观测排名 ↓</a><a href="#national">全国月报 ↓</a></div>
+</div>
+<div class="cards">
+  <div class="card">
+    <div class="label">样本城市</div>
+    <div class="value" id="cCities">—</div>
+  </div>
+  <div class="card">
+    <div class="label">有有效 AQI 的城市</div>
+    <div class="value" id="cValid">—</div>
+  </div>
+  <div class="card">
+    <div class="label">AQI &gt; 100 的城市</div>
+    <div class="value" id="cPolluted">—</div>
+  </div>
+  <div class="card">
+    <div class="label">最高 AQI</div>
+    <div class="value" id="cMax">—</div>
+    <div class="note" id="cMaxNote">—</div>
+  </div>
+</div>
+
+<div class="grid rank-grid">
+  <section class="panel map-panel" id="observation-map" aria-labelledby="observationMapTitle">
+    <div class="map-panel-head">
+      <div>
+        <div class="chart-guide-title"><h2 id="observationMapTitle">31 城样本分布 · 城市点位</h2><button type="button" class="chart-guide-button" data-chart-guide="mapChart" aria-label="讲图：31 城样本分布" aria-controls="mascotChartGuide" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-4a7 7 0 0 1 14 0v4M5 13h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm14 0h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z"/></svg>
+  <span>讲图</span>
+</button></div>
+        <p class="hint map-hint"><span class="map-wheel-hint">滚轮缩放 · </span><span id="mapHint">点击城市查看详情</span></p>
+      </div>
+      <div class="toolbar map-tools">
+        <div class="map-modes" role="group" aria-label="地图模式">
+          <button type="button" id="btnCity" class="primary" aria-pressed="true">城市气泡</button>
+          <button type="button" id="btnProv" aria-pressed="false">按省筛选</button>
+        </div>
+        <select id="provinceSelect" aria-label="筛选省份" hidden><option value="">全部省份</option></select>
+      </div>
+    </div>
+    <div class="map-stage">
+      <div id="mapChart" class="chart map-chart" role="img" aria-label="31 城 AQI 经纬度点位图"></div>
+      <div class="map-view-controls" role="group" aria-label="调整地图视图">
+        <button type="button" id="mapZoomIn" aria-label="放大地图" title="放大地图">+</button>
+        <button type="button" id="mapZoomOut" aria-label="缩小地图" title="缩小地图">−</button>
+        <button type="button" id="mapReset" title="恢复初始视图">复位</button>
+      </div>
+    </div>
+    <div class="map-legend" id="cityMapLegend">
+      <span class="map-legend-title">AQI 等级</span>
+      <ul class="map-legend-keys" aria-label="城市气泡颜色">
+        <li data-aqi-level="1">优</li><li data-aqi-level="2">良</li>
+        <li data-aqi-level="3">轻度污染</li><li data-aqi-level="4">中度污染</li>
+        <li data-aqi-level="5">重度污染</li><li data-aqi-level="6">严重污染</li>
+      </ul>
+    </div>
+    <div class="map-legend" id="provinceMapLegend" hidden>
+      <span class="map-legend-title">入选城市 AQI 均值</span>
+      <div class="map-ramp"><span>≤20</span><span class="map-ramp-colors" aria-hidden="true"></span><span>≥100</span></div>
+    </div>
+  </section>
+
+  <section class="panel rank-panel" id="ranking" aria-labelledby="rankTitle">
+    <div class="panel-head">
+      <h2 id="rankTitle">最新观测排名</h2>
+    </div>
+    <p class="small" id="rankStatus" role="status">正在读取城市观测…</p>
+    <div class="toolbar" id="backBar" hidden>
+      <button id="btnBack">← 返回全部城市</button>
+      <a href="#observation-map">返回地图 ↑</a>
+    </div>
+    <div id="rankVisuals" hidden>
+      <div class="rank-breakdown" id="rankBreakdown" aria-label="各 AQI 等级城市数" hidden>
+        <ul class="rank-levels" id="rankLevels"></ul>
+        <div class="rank-track" id="rankTrack" aria-hidden="true"></div>
+      </div>
+      <div class="rank-layout">
+        <div class="rank-figure">
+          <div class="chart-guide-title"><h3 id="rankChartTitle">AQI 前 10 城</h3><button type="button" class="chart-guide-button" data-chart-guide="rankChart" aria-label="讲图：最新观测排名" aria-controls="mascotChartGuide" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-4a7 7 0 0 1 14 0v4M5 13h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm14 0h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z"/></svg>
+  <span>讲图</span>
+</button></div>
+          <div id="rankChart" class="chart" role="img" aria-labelledby="rankChartTitle"></div>
+        </div>
+        <div class="rank-list">
+          <div class="panel-head">
+            <h3 id="rankTableTitle">城市明细</h3>
+            <button type="button" id="rankToggle" aria-controls="rankScroll" hidden>暂停滚动</button>
+          </div>
+          <div class="table-scroll rank-scroll" id="rankScroll" tabindex="0" role="region" aria-labelledby="rankTableTitle">
+            <table class="dt" id="rankTable">
+              <thead>
+                <tr><th scope="col">城市</th><th scope="col" class="rank-province">省份</th><th scope="col" class="right">AQI</th><th scope="col">等级</th><th scope="col">观测时刻</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<section id="national" class="atlas-section" aria-labelledby="nationalTitle">
+  <div class="atlas-section-head">
+    <div><p class="chapter"><span>02</span> MONTHLY RECORD</p><h2 id="nationalTitle">全国 PM₂.₅ 月度趋势</h2><p>生态环境部全国 339 城发布汇总，按月报注明的标准分段展示。</p></div>
+  </div>
+  <div class="panel monthly-panel">
+    <div class="monthly-topline">
+      <div><span id="monthlySelected" class="monthly-value">—</span><span class="monthly-unit">µg/m³</span><span id="monthlyCaption" class="small monthly-caption" aria-live="polite">月报选中值</span></div>
+      <div class="toolbar"><div class="filter-field"><label for="monthSource">来源月份</label><select id="monthSource"></select></div><a id="monthlyLink" target="_blank" rel="noopener">官方月报 ↗</a><button type="button" class="chart-guide-button" data-chart-guide="monthlyChart" aria-label="讲图：全国 PM₂.₅ 月度趋势" aria-controls="mascotChartGuide" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-4a7 7 0 0 1 14 0v4M5 13h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm14 0h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z"/></svg>
+  <span>讲图</span>
+</button></div>
+    </div>
+    <div id="monthlyChart" class="chart sm" aria-label="全国 PM2.5 月度趋势"></div>
+    <details class="method"><summary>统计口径</summary><p>70 个月均为全国发布汇总，不是逐国控站明细。按月报注明的标准分线，换版处不连线。</p></details>
+    <div class="field-sighting" id="fieldSighting" data-habitat="index" hidden></div>
+  </div>
+</section>
+
+<section id="explore" class="atlas-section" aria-labelledby="exploreTitle">
+  <div class="atlas-section-head"><div><p class="chapter"><span>03</span> ANALYSIS PATHS</p><h2 id="exploreTitle">深入分析</h2><p>从单座城市到区域比较，沿不同尺度继续探索。</p></div></div>
+  <div class="path-grid">
+
+      <a class="path-card" href="/projects/air-quality/city/?code=110000">
+        <span class="path-top"><span class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V8h7v13m0 0V3h5v18M9 12h1m-1 4h1m5-9h1m-1 4h1"/></svg></span><span class="path-no">01</span></span>
+        <h3>城市详情</h3><p>查看 AQI 与污染物时序、同期气象和同城两站。</p>
+        <span class="path-stat"><strong id="pathCityStat">—</strong><span>城市小时记录</span></span>
+        <span class="path-go">进入分析 <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="path-card" href="/projects/air-quality/episodes/">
+        <span class="path-top"><span class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h5l3-7 4 12 3-5h5"/></svg></span><span class="path-no">02</span></span>
+        <h3>污染与防控</h3><p>按阈值追踪连续污染过程，查看预警前后对照。</p>
+        <span class="path-stat"><strong id="pathEventStat">—</strong><span>北京预警案例跨度</span></span>
+        <span class="path-go">进入分析 <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="path-card" href="/projects/air-quality/clusters/">
+        <span class="path-top"><span class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm12 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span><span class="path-no">03</span></span>
+        <h3>污染特征聚类</h3><p>查看污染特征分型，以及各类型的城市和时段分布。</p>
+        <span class="path-stat"><strong id="pathClusterStat">—</strong><span>已分型的城市小时</span></span>
+        <span class="path-go">进入分析 <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <a class="path-card" href="/projects/air-quality/region/">
+        <span class="path-top"><span class="path-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 17v-5m7 5V4m7 13V8"/></svg></span><span class="path-no">04</span></span>
+        <h3>区域对比</h3><p>按区域、南北或城市群切换，比较两种统计权重。</p>
+        <span class="path-stat"><strong id="pathRegionStat">—</strong><span>北方 / 南方 · 等权 AQI</span></span>
+        <span class="path-go">进入分析 <span aria-hidden="true">↗</span></span>
+      </a>
+
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-heading">
+      <div><strong>清气图谱</strong><p>全国空气质量多维分析与污染防控可视化</p></div>
+      <div><a class="back-to-top" href="/">返回作品集 <span aria-hidden="true">↗</span></a> · <a class="back-to-top" href="#main-content">回到顶部 <span aria-hidden="true">↑</span></a></div>
+    </div>
+    <details class="method" id="data-method">
+      <summary>数据说明与批次</summary>
+      <p>31 个省级行政中心，每城 2 个固定站点。近期城市小时为 2026-10-01—12-04；历史为隔日 23 时快照，不能按日均或官方达标率解读。全国 339 城 PM₂.₅ 月报为独立发布汇总。</p>
+      <p>省级值仅代表入选城市。CO 用 mg/m³，其余污染物用 µg/m³。气象来自 ERA5 城市中心网格，缺测保留为空。</p>
+
+      <p>作品集展示版：城市汇总卡片、固定站点表、污染过程与聚类沿用已验收的批次产物；城市与站点小时曲线仅展示该批次末 3 天样例。预警专题使用既有案例窗口；点位图不绘制行政边界。小清根据本站展出的数据回答。</p>
+      <p>来源：<a href="https://quotsoft.net/air/">王晓磊空气质量历史归档</a>（源于中国环境监测总站）、<a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo 历史气象</a>（ERA5，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，按本项目点位和时间选取）、<a href="https://github.com/acodercat/AQIC-COVID19/tree/master/dataset">AQIC-COVID19 站点字典</a>。每期官方月报原文可从首页月报区打开。</p>
+      <p><a href="/projects/air-quality/static/licenses/echarts-NOTICE.txt">Apache ECharts 声明</a> · <a href="/projects/air-quality/static/licenses/echarts-LICENSE.txt">Apache 2.0 许可</a></p>
+
+      <p class="meta" id="footMeta"></p>
+    </details>
+  </div>
+</footer>
+
+<div class="mascot-space" id="mascotSpace">
+  <button class="mascot-launch" id="mascotLaunch" type="button" data-open-assistant aria-label="问问小清" aria-haspopup="dialog" aria-controls="mascotDialog" aria-expanded="false" aria-describedby="mascotMoveHint" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
+    <span class="pet-stage" aria-hidden="true">
+      <span class="pet-shadow"></span>
+      <img class="pet-art" src="/projects/air-quality/static/img/xiaoqing-pet.svg" width="96" height="92" alt="" draggable="false">
+    </span>
+    <span class="pet-name" aria-hidden="true">小清</span>
+    <b id="fieldBadge" class="field-badge" aria-hidden="true" hidden></b>
+  </button>
+  <span id="mascotMoveHint" class="sr-only">可以拖动，或用方向键移动，按 Home 回到右下角。指向图表或点「讲图」可查看小清的讲解。</span>
+  <aside class="chart-guide-bubble" id="mascotChartGuide" aria-labelledby="mascotChartTitle" aria-describedby="mascotChartText" tabindex="-1" hidden>
+    <div class="chart-guide-head">
+      <span class="chart-guide-kicker"><span aria-hidden="true">✦</span> 小清讲图</span>
+      <button type="button" class="chart-guide-close" id="mascotChartClose" aria-label="关闭图表讲解">×</button>
+    </div>
+    <h2 id="mascotChartTitle"></h2>
+    <p id="mascotChartText"></p>
+    <div class="chart-guide-actions">
+      <button type="button" id="mascotChartPlay" aria-pressed="false">听小清讲</button>
+    </div>
+    <p class="chart-guide-feedback" id="mascotChartFeedback" role="status" hidden></p>
+  </aside>
+</div>
+<dialog id="mascotDialog" class="mascot-dialog" aria-labelledby="mascotTitle">
+  <div class="mascot-layout">
+    <header class="mascot-head">
+      <img id="mascotAvatar" src="/projects/air-quality/static/img/xiaoqing.svg" width="50" height="50" alt="">
+      <div><h2 id="mascotTitle">小清</h2><p>你的空气质量向导</p></div>
+      <button id="mascotClose" class="mascot-close" type="button" aria-label="关闭讲解员" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div id="mascotLog" class="mascot-log" role="log" aria-label="问答记录" aria-live="polite" tabindex="0"></div>
+    <div class="mascot-controls">
+      <div class="mascot-extras">
+        <button type="button" id="mascotField" data-open-field aria-haspopup="dialog" aria-controls="fieldJournal">✧ 探索图鉴</button>
+        <button type="button" id="mascotVoiceToggle" aria-expanded="false" aria-controls="mascotVoicePanel">声音设置</button>
+      </div>
+      <div class="mascot-voice-settings" id="mascotVoicePanel" hidden>
+        <label for="mascotVoice">中文音色</label><select id="mascotVoice"><option value="">自动选择</option></select>
+        <label for="mascotPace">节奏</label><select id="mascotPace"><option value="natural">自然</option><option value="gentle">慢一点</option><option value="bright">轻快</option></select>
+        <button id="mascotPreview" type="button" aria-pressed="false">试听</button>
+      </div>
+      <div id="mascotSuggestions" class="mascot-suggestions" aria-label="推荐问题"></div>
+      <form id="mascotForm" class="mascot-form">
+        <label class="sr-only" for="mascotInput">输入项目问题</label>
+        <textarea id="mascotInput" name="question" required maxlength="360" rows="1" placeholder="输入项目问题…"></textarea>
+        <button type="submit" id="mascotSend" class="primary">发送 <span aria-hidden="true">↑</span></button>
+      </form>
+
+      <p id="mascotFeedback" class="mascot-feedback" role="status" hidden></p>
+    </div>
+  </div>
+</dialog>
+<dialog id="fieldJournal" class="field-dialog" aria-labelledby="fieldTitle">
+  <div class="field-shell">
+    <header class="field-head">
+      <div><p>FIELD NOTES <span aria-hidden="true">✧</span></p><h2 id="fieldTitle">小清探索图鉴</h2></div>
+      <button id="fieldClose" class="mascot-close" type="button" aria-label="关闭探索图鉴" autofocus>×</button>
+    </header>
+    <div class="field-body">
+      <div id="fieldProgress" class="field-progress"></div>
+      <div id="fieldScene"></div>
+      <p id="fieldFeedback" class="sr-only" role="status"></p>
+    </div>
+  </div>
+</dialog>
+<script defer src="/projects/air-quality/static/js/common.js?v=pages1"></script>
+<script defer src="/projects/air-quality/static/js/page-report.js?v=field1"></script>
+<script defer src="/projects/air-quality/static/js/guide-voice.js?v=field2"></script>
+<script defer src="/projects/air-quality/static/js/desk-pet.js?v=guide1"></script>
+<script defer src="/projects/air-quality/static/js/public-assistant.js?v=pages1"></script>
+<script defer src="/projects/air-quality/static/js/assistant.js?v=pages1"></script>
+<script defer src="/projects/air-quality/static/js/field-guide.js?v=pages1"></script>
+<script defer src="/projects/air-quality/static/js/chart-guide.js?v=pages1"></script>
+
+<script defer src="/projects/air-quality/static/js/page-index.js?v=pages1"></script>
+
+</body>
+</html>

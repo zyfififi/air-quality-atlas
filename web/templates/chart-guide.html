@@ -1,0 +1,6 @@
+{% macro chart_guide(chart, label) -%}
+<button type="button" class="chart-guide-button" data-chart-guide="{{ chart }}" aria-label="讲图：{{ label }}" aria-controls="mascotChartGuide" aria-expanded="false" hidden>
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-4a7 7 0 0 1 14 0v4M5 13h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm14 0h-2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1z"/></svg>
+  <span>讲图</span>
+</button>
+{%- endmacro %}

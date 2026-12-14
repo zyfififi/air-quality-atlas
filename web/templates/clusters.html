@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from 'chart-guide.html' import chart_guide %}
+{% block title %}污染特征聚类 · 全国空气质量多维分析{% endblock %}
+
+{% block content %}
+<header class="page-head"><div><p class="chapter"><span>03</span> POLLUTION PATTERNS</p><h1>污染特征聚类</h1><p class="page-deck">识别污染物组合，比较各类型的城市与时段分布。</p></div><span class="scope">城市小时样本</span></header>
+
+<div class="grid equal">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>各类污染物特征</h2>{{ chart_guide('radarChart', '各类污染物特征') }}</div>
+    <p class="hint">六项污染物 · 标准化特征</p>
+    <div id="radarChart" class="chart"></div>
+  </section>
+  <section class="panel">
+    <div class="chart-guide-title"><h2>各类型样本占比</h2>{{ chart_guide('sizeChart', '各类型样本占比') }}</div>
+    <p class="hint">47,766 条城市小时</p>
+    <div id="sizeChart" class="chart"></div>
+  </section>
+</div>
+
+<section class="panel mt8 cluster-hour-panel" aria-labelledby="clusterHourTitle">
+  <div class="panel-head">
+    <div class="chart-guide-title"><h2 id="clusterHourTitle">污染类型 · 24 小时热力图</h2>{{ chart_guide('hourChart', '24 小时热力图') }}</div>
+    <label class="heatmap-toggle"><input id="clusterShowValues" type="checkbox" role="switch" aria-controls="hourChart" disabled><span>显示数值</span></label>
+  </div>
+  <p class="heatmap-scroll-tip" id="hourScrollTip" hidden><span aria-hidden="true">↔</span> 横向滑动查看全部时段</p>
+  <div class="heatmap-scroll" id="hourScroll" role="region" aria-label="24 小时热力图" tabindex="-1">
+    <div id="hourChart" class="chart cluster-heatmap" role="img" aria-label="四种污染类型在各小时的样本占比，色深代表占比高低"></div>
+  </div>
+  <details class="method"><summary>时段占比</summary><p>每列为北京时间的一个小时。同一小时内，各类型的样本数除以该小时的全部已聚类样本数；颜色越深，占比越高。</p></details>
+</section>
+
+<div class="grid split mt8">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>各城市的类型构成</h2>{{ chart_guide('cityChart', '各城市的类型构成') }}</div>
+    <p class="hint">样本数前 15 城</p>
+    <div id="cityChart" class="chart"></div>
+  </section>
+<section class="panel" id="patterns">
+  <h2>各类型代表浓度</h2>
+  <p class="hint">CO：mg/m³ · 其余污染物：µg/m³</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="簇中心明细"><table class="dt dense" id="centerTable">
+    <thead><tr>
+      <th>簇</th><th>命名</th><th class="right">样本数</th><th class="right">AQI 均值</th>
+      <th class="right">PM2.5</th><th class="right">PM10</th><th class="right">SO₂</th>
+      <th class="right">NO₂</th><th class="right">O₃</th><th class="right">CO</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <details class="method"><summary>模型口径</summary><p>对六项污染物做 log1p 和标准化后聚类，中心经反变换展示。129 条含缺测的记录未参与；簇不对应污染源或官方等级。</p></details>
+  {% include 'field-encounter.html' %}
+</section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/page-clusters.js', v='atlas5b') }}"></script>
+{% endblock %}

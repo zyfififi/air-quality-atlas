@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from 'chart-guide.html' import chart_guide %}
+{% block title %}污染过程 · 全国空气质量多维分析{% endblock %}
+
+{% block content %}
+<header class="page-head"><div><p class="chapter"><span>02</span> POLLUTION EPISODES</p><h1>污染与防控</h1><p class="page-deck">从连续超阈值过程，追踪到预警前后对照。</p></div><div class="head-links"><a href="#episode-timeline">时间探索 ↓</a><a href="#response">预警案例 ↓</a></div></header>
+<section class="panel mb8">
+  <div class="toolbar">
+    <button id="btn100" class="primary" aria-pressed="true">AQI &gt; 100</button>
+    <button id="btn200" aria-pressed="false">AQI &gt; 200</button>
+    <div class="filter-field"><label for="epiScope">口径</label><select id="epiScope"><option value="city">城市小时</option><option value="station">站点小时</option></select></div>
+    <div class="filter-field"><label for="cityFilter">城市</label><select id="cityFilter"><option value="">全部城市</option></select></div>
+    <span class="small filter-meta" id="epiMeta"></span>
+  </div>
+</section>
+
+<div class="cards">
+  <div class="card"><div class="label">连续过程段数</div><div class="value" id="cSeg">—</div></div>
+  <div class="card"><div class="label">涉及城市</div><div class="value" id="cCity">—</div></div>
+  <div class="card"><div class="label">最长持续（小时）</div><div class="value" id="cLong">—</div></div>
+  <div class="card"><div class="label">过程峰值 AQI</div><div class="value" id="cPeak">—</div></div>
+</div>
+
+<section class="panel timeline-panel" id="episode-timeline" aria-labelledby="timelineTitle" aria-busy="true">
+  <div class="timeline-head">
+    <div>
+      <div class="chart-guide-title"><h2 id="timelineTitle">污染过程时间探索</h2>{{ chart_guide('timelineChart', '污染过程时间探索') }}</div>
+      <p class="hint">拖动下方滑块，按过程起始时刻筛选。</p>
+    </div>
+    <div class="timeline-tools">
+      <button type="button" id="timelineRecent" disabled>末 7 天</button>
+      <button type="button" id="timelineReset" disabled>全部时段</button>
+    </div>
+  </div>
+  <div class="timeline-key">
+    <span class="timeline-size-key">气泡大小 · 持续小时</span>
+    <ul class="map-legend-keys" aria-label="峰值 AQI 颜色区间">
+      <li><strong>峰值 AQI</strong></li>
+      <li data-episode-level="3">101–150</li>
+      <li data-episode-level="4">151–200</li>
+      <li data-episode-level="5">201–300</li>
+      <li data-episode-level="6">&gt;300</li>
+    </ul>
+  </div>
+  <div id="timelineChart" class="chart timeline-chart" role="img" aria-label="各城市污染过程的起始时刻与时间范围滑块"></div>
+  <div class="timeline-selection">
+    <span id="timelineRange" role="status">读取时间分布…</span>
+    <span class="timeline-count" id="timelineCount"></span>
+  </div>
+</section>
+
+<div class="grid episode-results mt8">
+  <section class="panel">
+    <div class="chart-guide-title"><h2>AQI 峰值前 10</h2>{{ chart_guide('peakChart', 'AQI 峰值前 10') }}</div>
+    <div id="peakChart" class="chart episode-peak" role="img" aria-label="所选区间峰值最高的污染过程"></div>
+  </section>
+  <section class="panel">
+    <h2>过程明细</h2>
+    <div class="table-scroll bounded" tabindex="0" role="region" aria-label="污染过程明细（按峰值，最多 120 段）">
+      <table class="dt dense" id="epiTable">
+        <thead><tr><th>城市</th><th>站点编码</th><th class="right">阈值</th><th>起</th><th>止</th><th class="right">小时</th><th class="right">峰值</th><th>截断</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <details class="method"><summary>过程判定</summary><p>按发布 AQI 判定，缺测或不超阈值即断开。截断表示相邻观测缺失或超出窗口；小时过程不等于官方重污染日。时间选区按起始时刻筛选，明细按峰值排序，最多显示 120 段。</p></details>
+  </section>
+</div>
+<section class="panel mt8">
+  <div class="chart-guide-title"><h2>过程时段与气象</h2>{{ chart_guide('episodeHoursChart', '过程时段与气象') }}</div>
+  <p class="hint">固定 31 城汇总 · 不随上方筛选变化</p>
+  <div id="episodeHoursChart" class="chart sm"></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="过程气象明细"><table class="dt dense" id="episodeWeather"><thead><tr><th>阈值</th><th>观测组</th><th>有效 AQI 小时</th><th>风速均值（m/s）</th><th>湿度均值（%）</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="panel mt8" id="response">
+  <h2>预警案例</h2>
+  <p class="case-status" id="responseStatus" role="status">正在加载案例…</p>
+  <div id="responseContent" hidden>
+    <div class="case-head"><h3 id="responseTitle"></h3><span class="scope">城市小时对照</span>{{ chart_guide('responseChart', '预警案例') }}</div>
+    <p class="hint" id="responseMeta"></p>
+    <div id="responseChart" class="chart"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="预警时段明细"><table class="dt dense" id="responseTable"><thead><tr><th>时段</th><th>PM₂.₅ 有效 / 应有小时</th><th>PM₂.₅ 均值（µg/m³）</th><th>风速（m/s）</th><th>湿度（%）</th><th>累计降水（mm）</th></tr></thead><tbody></tbody></table></div>
+    <details class="method"><summary>预警措施与来源</summary><p id="responseMeasures"></p><p id="responseNote"></p><div class="toolbar" id="responseSources"></div></details>
+  </div>
+  {% include 'field-encounter.html' %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/page-episodes.js', v='atlas4') }}"></script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{
+  "dataset_id": "air_quality_core_v2",
+  "max_rows_per_table": 50000,
+  "recent_start": "2026-10-01",
+  "station_start": "2026-11-03",
+  "end_date": "2026-12-04",
+  "history_start": "2021-01-01",
+  "history_step_days": 2,
+  "history_hour": 23,
+  "stations_per_city": 2,
+  "station_min_relative_coverage": 0.9,
+  "air_hour_fields": {
+    "AQI": "aqi", "PM2.5": "pm25", "PM10": "pm10", "SO2": "so2",
+    "NO2": "no2", "O3": "o3", "CO": "co",
+    "PM2.5_24h": "pm25_24h", "PM10_24h": "pm10_24h", "O3_8h": "o3_8h"
+  },
+  "air_history_fields": {
+    "AQI": "aqi", "PM2.5": "pm25", "PM10": "pm10", "SO2": "so2",
+    "NO2": "no2", "O3": "o3", "CO": "co",
+    "PM2.5_24h": "pm25_24h", "PM10_24h": "pm10_24h", "SO2_24h": "so2_24h",
+    "NO2_24h": "no2_24h", "O3_8h": "o3_8h",
+    "O3_8h_24h": "o3_8h_24h", "CO_24h": "co_24h"
+  },
+  "weather_fields": ["temperature_2m", "relative_humidity_2m", "wind_speed_10m", "wind_direction_10m", "precipitation"],
+  "selection_note": "31个省级行政中心；历史为隔日23时发布快照，不是日均值。站点按近期可用性达本城最高值90%后，优先选择接近城市近似中心的两个固定站点；并非全体城市或站点的概率样本。",
+  "rules": {
+    "preserve_source_values": true,
+    "impute_missing": false,
+    "remove_outliers": false,
+    "recompute_aqi": false,
+    "aggregate_daily": false,
+    "invent_missing_hours": false,
+    "merge_secondary_measurements": false,
+    "csv_encoding": "utf-8-sig",
+    "csv_line_ending": "LF"
+  }
+}

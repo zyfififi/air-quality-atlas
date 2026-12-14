@@ -1,0 +1,243 @@
+/* 空气质量可视化系统 —— 统一样式 */
+:root {
+  --bg: #f1f5f5;
+  --panel: #ffffff;
+  --ink: #1c2434;
+  --muted: #6b7785;
+  --line: #dde6e9;
+  --accent: #176c69;
+  --ok: #12a67a;
+  --warn: #e08a00;
+  --bad: #d64545;
+  --radius: 13px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; gap: 20px;
+  padding: 10px max(22px, calc((100% - 1456px) / 2));
+  background: #102c35;
+  color: #fff;
+  position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo {
+  width: 38px; height: 38px; border-radius: 9px;
+  background: #227873;
+  flex: 0 0 38px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; letter-spacing: .5px;
+}
+.topbar h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.nav { display: flex; gap: 5px; margin-inline: auto; }
+.nav a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: #d3e5e8; text-decoration: none; padding: 7px 13px; border-radius: 8px; font-size: 13.5px; white-space: nowrap;
+}
+.nav svg { width: 17px; height: 17px; flex: none; }
+.nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav a.active { background: #fff; color: #0f1b2d; font-weight: 600; }
+.status { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #c8d5e5; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #9fb0c7; display: inline-block; }
+.dot.ok { background: #37c2b0; }
+.dot.bad { background: #e06767; }
+
+/* 页面骨架 */
+.page { padding: 22px 22px 8px; max-width: 1500px; margin: 0 auto; }
+.grid { display: grid; gap: 14px; }
+.grid.split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.grid.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid > * { min-width: 0; }
+.page-head { display: flex; align-items: end; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap;
+  margin-bottom: 16px; }
+.page-head h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); line-height: 1.25; letter-spacing: -.025em; }
+.eyebrow { color: #245e60; font-weight: 650; font-size: 12px; letter-spacing: .05em; margin: 0 0 4px; }
+.head-links { display: flex; gap: 4px 14px; align-items: center; flex-wrap: wrap; }
+.head-links a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; font-size: 13px; }
+.scope { background: #e1eeeb; color: #245e60; border-radius: 8px; padding: 4px 8px; font-size: 12px; }
+.page a { color: #145e5c; text-underline-offset: .2em; }
+.page a:not([href]) { display: none; }
+.page section[id] { scroll-margin-top: 88px; }
+.section-title { font-size: 17px; margin: 18px 0 8px; }
+.table-scroll { max-width: 100%; overflow: auto; }
+.bounded { max-height: 460px; }
+.rank-scroll { max-height: 470px; }
+#rankTable { min-width: 330px; }
+#rankTable td, #rankTable th { white-space: nowrap; }
+table.dt th.right { text-align: right; }
+.rank-time { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #b46e29; outline-offset: 3px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 15px 17px; min-width: 0;
+}
+.panel h2 {
+  font-size: 16px; margin: 0 0 7px; font-weight: 650;
+}
+.panel-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.panel-head h2 { margin: 0; }
+.panel .hint { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+.map-panel .toolbar { margin-bottom: 4px; }
+
+/* 指标卡 */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.card .label { color: var(--muted); font-size: 12.5px; }
+.card .value { font-size: 26px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.card .note { color: var(--muted); font-size: 12px; }
+
+/* 图表容器 */
+.chart { width: 100%; height: 420px; }
+.chart.sm { height: 320px; }
+.chart.lg { height: 442px; }
+
+/* 表格 */
+table.dt { width: 100%; border-spacing: 0; font-size: 13px; }
+table.dt th, table.dt td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+table.dt th { color: var(--muted); font-weight: 600; background: #f3f7f8; position: sticky; top: 0; z-index: 1; }
+table.dt.dense th, table.dt.dense td { white-space: nowrap; }
+table.dt td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.dt tr:hover td { background: #f7faff; }
+
+/* 徽标 */
+.tag {
+  display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px;
+  background: #eef2f7; color: #44546a;
+}
+.tag.ok { background: #e6f7f1; color: #0f7a5a; }
+.tag.warn { background: #fff5e5; color: #9a6200; }
+.tag.bad { background: #fdeaea; color: #a83232; }
+.tag.blue { background: #e9f1ff; color: #23509e; }
+
+/* 控件 */
+select, button {
+  font-family: inherit; font-size: 13px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+  min-height: 34px; max-width: 100%;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary:hover { opacity: .92; color: #fff; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.toolbar:last-child { margin-bottom: 0; }
+.filter-field { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.filter-field label { color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+select {
+  appearance: none;
+  min-height: 39px; padding: 6px 34px 6px 12px;
+  border-color: #bfd3d1; border-radius: 10px;
+  background: #f6faf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23176c69' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center / 16px 16px no-repeat;
+  color: #163c42; font-weight: 600; cursor: pointer;
+}
+select:hover:not(:disabled) { border-color: #779e9a; background-color: #edf6f4; }
+select:focus-visible { border-color: var(--accent); outline-color: var(--accent); outline-offset: 2px; }
+select:disabled { color: var(--muted); opacity: .65; cursor: wait; }
+select option { color: var(--ink); background: #fff; }
+.city-tools select { min-width: 102px; }
+.city-tools button, .filter-meta { margin-left: auto; }
+.case-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 5px; }
+.case-head h3 { margin: 0; font-size: 15px; font-weight: 650; }
+.case-status { margin: 0; padding: 12px 14px; border-radius: 8px; background: #f4f8f8; color: var(--muted); font-size: 13px; }
+
+/* Desktop browsers that support a styled picker keep native keyboard and form behavior. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    select, select::picker(select) { appearance: base-select; }
+    select { background-image: none; align-items: center; gap: 10px; padding-right: 10px; }
+    select::picker-icon { color: var(--accent); }
+    select:open::picker-icon { rotate: 180deg; }
+    select::picker(select) {
+      max-height: min(45dvh, 300px); margin-block: 4px; padding: 4px;
+      border: 1px solid #bfd3d1; border-radius: 10px; background: #fff;
+      box-shadow: 0 6px 22px #102c3524;
+    }
+    select option { padding: 7px 9px; border-radius: 6px; white-space: nowrap; }
+    select option:checked { color: #145e5c; background: #dcefeb; font-weight: 650; }
+    select option:hover { background: #edf6f4; }
+    select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  }
+}
+@media (forced-colors: active) {
+  select { appearance: auto; padding-right: 10px; background-image: none; }
+}
+
+/* 页脚说明 */
+.foot {
+  max-width: 1500px; margin: 6px auto 24px; padding: 12px 22px; color: var(--muted);
+  font-size: 12.5px; line-height: 1.7;
+}
+.method { border-top: 1px solid var(--line); margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.method summary { width: fit-content; padding-block: 8px; cursor: pointer; color: var(--accent); font-weight: 600; }
+.method p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.foot .method { margin-top: 0; }
+
+.small { font-size: 12.5px; color: var(--muted); }
+.right { text-align: right; }
+.flex { display: flex; gap: 12px; }
+.flex-1 { flex: 1; }
+.mt8 { margin-top: 8px; }
+.mb8 { margin-bottom: 8px; }
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  body { padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
+  .topbar { position: static; justify-content: space-between; gap: 8px; padding: calc(9px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 9px max(12px, env(safe-area-inset-left)); }
+  .topbar h1 { font-size: 14px; }
+  .logo { width: 32px; height: 32px; flex-basis: 32px; }
+  .nav { position: fixed; inset: auto 0 0; z-index: 30; margin: 0;
+    padding: 4px max(6px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+    background: #102c35; box-shadow: 0 -3px 16px #102c3524; }
+  .nav a { flex-direction: column; gap: 1px; padding: 3px; min-height: 49px; font-size: 11px; }
+  .nav svg { width: 19px; height: 19px; }
+  .page, .foot { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .page { padding-top: 15px; }
+  .page-head { margin-bottom: 12px; }
+  .head-links { row-gap: 0; }
+  .head-links a, .toolbar a, .method summary { min-height: 42px; }
+  .toolbar a { display: inline-flex; align-items: center; }
+  .grid.split, .grid.equal { grid-template-columns: minmax(0, 1fr); }
+  .page section[id] { scroll-margin-top: 10px; }
+  .grid { gap: 10px; }
+  .chart.lg { height: clamp(270px, 73vw, 365px); }
+  .chart { height: 340px; }
+  .chart.sm { height: 282px; }
+  .panel { padding: 12px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .card { padding: 9px 11px; }
+  .card .value { font-size: 23px; }
+  .toolbar { gap: 6px 8px; }
+  button, select { min-height: 42px; }
+  select { font-size: 16px; min-height: 44px; }
+  .city-tools .city-field { flex: 1 1 0; }
+  .city-tools select { flex: 1 1 0; min-width: 0; width: 0; }
+  .city-tools #cityMeta { order: 1; flex-basis: 100%; }
+  .filter-meta { flex-basis: 100%; margin-left: 0; }
+  .rank-scroll { max-height: 305px; }
+  #rankTable { min-width: 0; font-size: 12.5px; }
+  #rankTable th, #rankTable td { padding-inline: 4px; }
+  #rankTable .rank-province { display: none; }
+  #rankTable a { display: inline-flex; min-height: 30px; align-items: center; }
+  #rankTable td { padding-block: 4px; }
+  #rankTable .tag { padding-inline: 4px; font-size: 11px; }
+  .rank-time { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .rank-time span { display: block; }
+}

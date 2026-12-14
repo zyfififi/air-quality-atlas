@@ -1,0 +1,2 @@
+type=command
+command=bash run_monthly.sh ${azkaban.flow.execid}

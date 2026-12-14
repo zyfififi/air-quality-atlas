@@ -1,0 +1,59 @@
+<div class="mascot-space" id="mascotSpace">
+  <button class="mascot-launch" id="mascotLaunch" type="button" data-open-assistant aria-label="问问小清" aria-haspopup="dialog" aria-controls="mascotDialog" aria-expanded="false" aria-describedby="mascotMoveHint" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home">
+    <span class="pet-stage" aria-hidden="true">
+      <span class="pet-shadow"></span>
+      <img class="pet-art" src="{{ url_for('static', filename='img/xiaoqing-pet.svg') }}" width="96" height="92" alt="" draggable="false">
+    </span>
+    <span class="pet-name" aria-hidden="true">小清</span>
+    <b id="fieldBadge" class="field-badge" aria-hidden="true" hidden></b>
+  </button>
+  <span id="mascotMoveHint" class="sr-only">可以拖动，或用方向键移动，按 Home 回到右下角。指向图表或点「讲图」可查看小清的讲解。</span>
+  <aside class="chart-guide-bubble" id="mascotChartGuide" aria-labelledby="mascotChartTitle" aria-describedby="mascotChartText" tabindex="-1" hidden>
+    <div class="chart-guide-head">
+      <span class="chart-guide-kicker"><span aria-hidden="true">✦</span> 小清讲图</span>
+      <button type="button" class="chart-guide-close" id="mascotChartClose" aria-label="关闭图表讲解">×</button>
+    </div>
+    <h2 id="mascotChartTitle"></h2>
+    <p id="mascotChartText"></p>
+    <div class="chart-guide-actions">
+      <button type="button" id="mascotChartPlay" aria-pressed="false">听小清讲</button>
+    </div>
+    <p class="chart-guide-feedback" id="mascotChartFeedback" role="status" hidden></p>
+  </aside>
+</div>
+<dialog id="mascotDialog" class="mascot-dialog" aria-labelledby="mascotTitle">
+  <div class="mascot-layout">
+    <header class="mascot-head">
+      <img id="mascotAvatar" src="{{ url_for('static', filename='img/xiaoqing.svg') }}" width="50" height="50" alt="">
+      <div><h2 id="mascotTitle">小清</h2><p>你的空气质量向导</p></div>
+      <button id="mascotClose" class="mascot-close" type="button" aria-label="关闭讲解员" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div id="mascotLog" class="mascot-log" role="log" aria-label="问答记录" aria-live="polite" tabindex="0"></div>
+    <div class="mascot-controls">
+      <div class="mascot-extras">
+        <button type="button" id="mascotField" data-open-field aria-haspopup="dialog" aria-controls="fieldJournal">✧ 探索图鉴</button>
+        <button type="button" id="mascotVoiceToggle" aria-expanded="false" aria-controls="mascotVoicePanel">声音设置</button>
+      </div>
+      <div class="mascot-voice-settings" id="mascotVoicePanel" hidden>
+        <label for="mascotVoice">中文音色</label><select id="mascotVoice"><option value="">自动选择</option></select>
+        <label for="mascotPace">节奏</label><select id="mascotPace"><option value="natural">自然</option><option value="gentle">慢一点</option><option value="bright">轻快</option></select>
+        <button id="mascotPreview" type="button" aria-pressed="false">试听</button>
+      </div>
+      <div id="mascotSuggestions" class="mascot-suggestions" aria-label="推荐问题"></div>
+      <form id="mascotForm" class="mascot-form">
+        <label class="sr-only" for="mascotInput">输入项目问题</label>
+        <textarea id="mascotInput" name="question" required maxlength="360" rows="1" placeholder="输入项目问题…"></textarea>
+        <button type="submit" id="mascotSend" class="primary">发送 <span aria-hidden="true">↑</span></button>
+      </form>
+      {% if not config.PUBLIC_SHOWCASE %}
+      <div class="mascot-mode" id="mascotCloudOption" hidden>
+        <label><input type="checkbox" id="mascotCloud" aria-describedby="mascotPrivacy"> DeepSeek 解读</label>
+      </div>
+      <p id="mascotPrivacy" class="mascot-privacy" hidden>开启后，本次提问与相关项目摘要将发送给 DeepSeek。请勿输入密码或密钥。</p>
+      {% endif %}
+      <p id="mascotFeedback" class="mascot-feedback" role="status" hidden></p>
+    </div>
+  </div>
+</dialog>

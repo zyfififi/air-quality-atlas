@@ -1,0 +1,54 @@
+<svg class="cover-art" aria-hidden="true" focusable="false" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <pattern id="orbit-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0h48" stroke="#b0e6df" stroke-opacity=".10"/>
+      <circle cx="0" cy="0" r="1.5" fill="#92dcca" fill-opacity=".38"/>
+    </pattern>
+    <linearGradient id="orbit-cool" x1="40" y1="580" x2="1380" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4ca8c1" stop-opacity=".10"/><stop offset=".28" stop-color="#54cccf"/><stop offset=".69" stop-color="#a8f2d4"/><stop offset="1" stop-color="#64ceda" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="orbit-warm" x1="120" y1="180" x2="1360" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b9aaa" stop-opacity=".20"/><stop offset=".44" stop-color="#74bdb7"/><stop offset=".79" stop-color="#e3c78c"/><stop offset="1" stop-color="#ddba6d" stop-opacity=".10"/>
+    </linearGradient>
+    <radialGradient id="orbit-light">
+      <stop stop-color="#35c6bf" stop-opacity=".32"/><stop offset="1" stop-color="#35c6bf" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="orbit-edge">
+      <rect width="1440" height="780" fill="white"/>
+      <ellipse cx="720" cy="357" rx="408" ry="145" fill="black" opacity=".58"/>
+    </mask>
+    <path id="orbit-north" pathLength="1000" d="M-95 461C131 388 218 172 481 125c207-36 450 32 589 117 140 86 247 102 476 19"/>
+    <path id="orbit-south" pathLength="1000" d="M-87 376c245 8 340 180 547 228 222 52 484 10 660-69 151-68 286-99 424-52"/>
+  </defs>
+  <path d="M0 0h1440v780H0z" fill="url(#orbit-grid)"/>
+  <ellipse cx="260" cy="282" rx="420" ry="287" fill="url(#orbit-light)"/>
+  <ellipse cx="1190" cy="533" rx="370" ry="247" fill="url(#orbit-light)"/>
+  <g stroke="#8fe1d6" stroke-opacity=".19" mask="url(#orbit-edge)">
+    <ellipse cx="720" cy="365" rx="592" ry="241" transform="rotate(-11 720 365)"/>
+    <ellipse cx="720" cy="365" rx="647" ry="288" transform="rotate(12 720 365)" stroke-dasharray="3 8"/>
+    <ellipse cx="720" cy="365" rx="538" ry="214" transform="rotate(-11 720 365)" stroke-dasharray="1 7"/>
+    <path d="M132 142v32m-16-16h32m1160 381v32m-16-16h32M1095 110v22m-11-11h22M292 575v22m-11-11h22"/>
+  </g>
+  <g stroke-linecap="round">
+    <use href="#orbit-north" stroke="url(#orbit-cool)" opacity=".64"/>
+    <use href="#orbit-north" stroke="url(#orbit-cool)" transform="translate(0 -18)" opacity=".31"/>
+    <use href="#orbit-north" stroke="url(#orbit-cool)" transform="translate(0 20)" opacity=".27"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" opacity=".64"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" transform="translate(0 -19)" opacity=".31"/>
+    <use href="#orbit-south" stroke="url(#orbit-warm)" transform="translate(0 19)" opacity=".27"/>
+    <use class="cover-stream" href="#orbit-north" stroke="url(#orbit-cool)" stroke-width="2.4" stroke-dasharray="75 925"/>
+    <use class="cover-stream cover-stream-warm" href="#orbit-south" stroke="url(#orbit-warm)" stroke-width="2.4" stroke-dasharray="85 915"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-1.2s" transform="translate(428 137)">
+    <circle class="cover-beacon-ring" r="19" stroke="#a8f2d4"/><circle r="9" stroke="#a8f2d4" stroke-opacity=".55"/><circle r="3.5" fill="#a8f2d4"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-3.4s" transform="translate(956 186)">
+    <circle class="cover-beacon-ring" r="17" stroke="#92dce5"/><circle r="8" stroke="#92dce5" stroke-opacity=".55"/><circle r="3" fill="#92dce5"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-2.4s" transform="translate(1118 536)">
+    <circle class="cover-beacon-ring" r="21" stroke="#f0cc91"/><circle r="10" stroke="#f0cc91" stroke-opacity=".55"/><circle r="4" fill="#f0cc91"/>
+  </g>
+  <g class="cover-beacon" style="--delay:-.4s" transform="translate(535 616)">
+    <circle class="cover-beacon-ring" r="15" stroke="#a8f2d4"/><circle r="7" stroke="#a8f2d4" stroke-opacity=".55"/><circle r="3" fill="#a8f2d4"/>
+  </g>
+</svg>

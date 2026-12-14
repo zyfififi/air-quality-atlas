@@ -1,0 +1,3 @@
+type=command
+command=bash scripts/05_publish_check.sh aq_core_v2_20261210_e1f0f808c0ad 05 ${azkaban.flow.execid}
+dependencies=aq_pipeline.04_sync
